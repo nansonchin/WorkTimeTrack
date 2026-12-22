@@ -1,0 +1,15 @@
+import express from "express";
+import cors from "cors";
+import { env } from "./lib/env.js";
+import { healthRoute } from "./modules/health/health.routes.js";
+import { errorHandler, notFound } from "./middlewares/error-handler.js";
+
+export const app = express()
+
+app.use(cors({origin:env.CLIENT_ORIGIN, credentials:true}))
+app.use(express.json())
+
+app.use("/api/health",healthRoute)
+
+app.use(notFound)
+app.use(errorHandler)
