@@ -52,7 +52,8 @@ export const AnyNull = runtime.AnyNull
 
 export const ModelName = {
   User: 'User',
-  Attendance: 'Attendance'
+  Attendance: 'Attendance',
+  Correction: 'Correction'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -96,6 +97,26 @@ export const AttendanceScalarFieldEnum = {
 } as const
 
 export type AttendanceScalarFieldEnum = (typeof AttendanceScalarFieldEnum)[keyof typeof AttendanceScalarFieldEnum]
+
+
+export const CorrectionScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  workDate: 'workDate',
+  clockInAt: 'clockInAt',
+  clockOutAt: 'clockOutAt',
+  reason: 'reason',
+  status: 'status',
+  pendingKey: 'pendingKey',
+  reviewerId: 'reviewerId',
+  reviewNote: 'reviewNote',
+  reviewedAt: 'reviewedAt',
+  previousClockInAt: 'previousClockInAt',
+  previousClockOutAt: 'previousClockOutAt',
+  createdAt: 'createdAt'
+} as const
+
+export type CorrectionScalarFieldEnum = (typeof CorrectionScalarFieldEnum)[keyof typeof CorrectionScalarFieldEnum]
 
 
 export const SortOrder = {

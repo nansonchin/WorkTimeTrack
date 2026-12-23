@@ -19,5 +19,19 @@ await prisma.user.upsert({
   },
 });
 
-console.log(`Seeded john@worktrack.test / ${password}`);
+await prisma.user.upsert({
+  where: { email: "admin@worktrack.test" },
+  update: {},
+  create: {
+    employeeNo: "ADM001",
+    email: "admin@worktrack.test",
+    passwordHash,
+    name: "Amy",
+    department: "Human Resources",
+    position: "HR Manager",
+    role: "ADMIN",
+  },
+});
+
+console.log(`Seeded john@worktrack.test and admin@worktrack.test / ${password}`);
 await prisma.$disconnect();

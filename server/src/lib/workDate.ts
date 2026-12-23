@@ -22,3 +22,12 @@ export function toMinutesOfDay(date: Date) {
   const [hour, minute] = timeFormatter.format(date).split(":").map(Number);
   return hour! * 60 + minute!;
 }
+
+export function fromCompanyTime(workDate: string, time: string) {
+  const guess = new Date(`${workDate}T${time}:00Z`);
+  const shownDay = Date.parse(toWorkDate(guess));
+  const dayShift = (shownDay - Date.parse(workDate)) / 60_000;
+  const [hour, minute] = time.split(":").map(Number);
+  const offset = dayShift + toMinutesOfDay(guess) - (hour! * 60 + minute!);
+  return new Date(guess.getTime() - offset * 60_000);
+}

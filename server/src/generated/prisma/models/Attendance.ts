@@ -234,7 +234,7 @@ export type AttendanceCreateInput = {
   workDate: string
   clockInAt: Date | string
   clockOutAt?: Date | string | null
-  user: Prisma.UserCreateNestedOneWithoutAttendanceInput
+  user: Prisma.UserCreateNestedOneWithoutAttendancesInput
 }
 
 export type AttendanceUncheckedCreateInput = {
@@ -250,7 +250,7 @@ export type AttendanceUpdateInput = {
   workDate?: Prisma.StringFieldUpdateOperationsInput | string
   clockInAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   clockOutAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  user?: Prisma.UserUpdateOneRequiredWithoutAttendanceNestedInput
+  user?: Prisma.UserUpdateOneRequiredWithoutAttendancesNestedInput
 }
 
 export type AttendanceUncheckedUpdateInput = {

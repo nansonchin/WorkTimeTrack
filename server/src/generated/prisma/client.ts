@@ -51,3 +51,8 @@ export type User = Prisma.UserModel
  * 
  */
 export type Attendance = Prisma.AttendanceModel
+/**
+ * Model Correction
+ * 
+ */
+export type Correction = Prisma.CorrectionModel

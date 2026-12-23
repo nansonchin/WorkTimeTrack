@@ -25,17 +25,52 @@ model User {
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
 
-  attendance Attendance[]
+  attendances Attendance[]
+  corrections Correction[] @relation("requester")
+  reviews     Correction[] @relation("reviewer")
 }
 
-model Attendance{
-  id  String @id @default(cuid())
+model Attendance {
+  id     String @id @default(cuid())
   userId String
   user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
 
-  workDate  String
-  clockInAt DateTime
+  // Calendar date in the company timezone, e.g. "2026-12-22"
+  workDate   String
+  clockInAt  DateTime
   clockOutAt DateTime?
 
-  @@unique([userId,workDate])
+  // One record per employee per day
+  @@unique([userId, workDate])
+}
+
+enum RequestStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+model Correction {
+  id       String @id @default(cuid())
+  userId   String
+  user     User   @relation("requester", fields: [userId], references: [id], onDelete: Cascade)
+  workDate String
+  clockInAt  DateTime
+  clockOutAt DateTime?
+  reason     String
+
+  status     RequestStatus @default(PENDING)
+  // "userId:workDate" while pending, so only one pending request can exist per day
+  pendingKey String?       @unique
+
+  reviewerId String?
+  reviewer   User?     @relation("reviewer", fields: [reviewerId], references: [id])
+  reviewNote String?
+  reviewedAt DateTime?
+
+  // Values before approval, kept for auditing
+  previousClockInAt  DateTime?
+  previousClockOutAt DateTime?
+
+  createdAt DateTime @default(now())
 }
