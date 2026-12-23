@@ -2,17 +2,47 @@ import { Prisma } from "../../generated/prisma/client.js";
 import { AppError } from "../../lib/app-error.js";
 import { prisma } from "../../lib/prisma.js";
 import { toWorkDate } from "../../lib/workDate.js";
+import { HistoryQuery } from "./attendace.schema.js";
+import { summarize } from "./attendance.calc.js";
 
 function findByDate(userId: string, workDate: string) {
   return prisma.attendance.findUnique({
-    where: {
-      userId_workDate: { userId, workDate },
-    },
+    where: { userId_workDate: { userId, workDate } },
   });
 }
 
-export function getToday(userId: string) {
-  return findByDate(userId, toWorkDate(new Date()));
+export async function getToday(userId: string) {
+  const record = await findByDate(userId, toWorkDate(new Date()));
+  return record && { ...record, ...summarize(record) };
+}
+
+export async function getHistory(userId: string, query: HistoryQuery) {
+  const today = toWorkDate(new Date());
+  const to = query.to ?? today;
+  const from = query.from ?? `${to.slice(0, 7)}-01`;
+
+  const rows = await prisma.attendance.findMany({
+    where: {
+      userId,
+      workDate: { gte: from, lte: to },
+    },
+    orderBy: {
+      workDate: "desc",
+    },
+  });
+
+  const records = rows.map((row) => ({ ...row, ...summarize(row) }));
+  const totals = {
+    daysAttended: records.length,
+    lateDays: records.filter((r) => r.lateMinutes > 0).length,
+    workedMinutes: records.reduce((sum, r) => sum + (r.workedMinutes ?? 0), 0),
+    overtimeMinutes: records.reduce(
+      (sum, r) => sum + (r.overtimeMinutes ?? 0),
+      0,
+    ),
+  };
+
+  return {from,to,records,totals}
 }
 
 export async function clockIn(userId: string) {
@@ -45,8 +75,8 @@ export async function clockOut(userId: string) {
     where: { userId, workDate, clockOutAt: null },
     data: { clockOutAt: now },
   });
-  const record = await findByDate(userId,workDate)
-    if (count === 0) {
+  const record = await findByDate(userId, workDate);
+  if (count === 0) {
     throw new AppError(
       409,
       record

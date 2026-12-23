@@ -18,3 +18,11 @@ POST http://localhost:4000/api/attendance/clock-in
 
 ### Clock out
 POST http://localhost:4000/api/attendance/clock-out
+
+
+### History (defaults to this month)
+GET http://localhost:4000/api/attendance/history
+
+### History for a date range
+GET http://localhost:4000/api/attendance/history?from=2026-12-01&to=2026-12-31
+    

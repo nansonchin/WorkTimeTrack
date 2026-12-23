@@ -626,7 +626,7 @@ export const AttendanceScalarFieldEnum = {
   userId: 'userId',
   workDate: 'workDate',
   clockInAt: 'clockInAt',
-  cloutOutAt: 'cloutOutAt'
+  clockOutAt: 'clockOutAt'
 } as const
 
 export type AttendanceScalarFieldEnum = (typeof AttendanceScalarFieldEnum)[keyof typeof AttendanceScalarFieldEnum]

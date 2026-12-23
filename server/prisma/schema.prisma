@@ -35,7 +35,7 @@ model Attendance{
 
   workDate  String
   clockInAt DateTime
-  cloutOutAt DateTime?
+  clockOutAt DateTime?
 
   @@unique([userId,workDate])
 }

@@ -4,7 +4,7 @@ CREATE TABLE "Attendance" (
     "userId" TEXT NOT NULL,
     "workDate" TEXT NOT NULL,
     "clockInAt" TIMESTAMP(3) NOT NULL,
-    "cloutOutAt" TIMESTAMP(3),
+    "clockOutAt" TIMESTAMP(3),
 
     CONSTRAINT "Attendance_pkey" PRIMARY KEY ("id")
 );
