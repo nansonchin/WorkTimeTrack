@@ -6,6 +6,7 @@ const envSchema = z.object({
   CLIENT_ORIGIN: z.url(),
   DATABASE_URL: z.string().min(1),
   JWT_SECRET: z.string().min(32),
+  COMPANY_TIMEZONE:z.string().default("Asia/Kuala_Lumpur")
 });
 
 export const env = envSchema.parse(process.env);

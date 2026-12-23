@@ -9,3 +9,12 @@ GET http://localhost:4000/api/auth/me
 
 ### Logout
 POST http://localhost:4000/api/auth/logout
+
+### Today's record (log in first)
+GET http://localhost:4000/api/attendance/today
+
+### Clock in
+POST http://localhost:4000/api/attendance/clock-in
+
+### Clock out
+POST http://localhost:4000/api/attendance/clock-out
