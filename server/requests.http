@@ -45,3 +45,72 @@ GET http://localhost:4000/api/admin/corrections?status=PENDING
 
 ### Approve (replace REQUEST_ID)
 POST http://localhost:4000/api/admin/corrections/REQUEST_ID/approve
+
+### requests.http (VS Code REST Client extension)
+POST http://localhost:4000/api/auth/login
+Content-Type: application/json
+
+{ "email": "john@worktrack.test", "password": "Password123!", "rememberMe": true }
+
+### Current user
+GET http://localhost:4000/api/auth/me
+
+### Logout
+POST http://localhost:4000/api/auth/logout
+
+### Today's record (log in first)
+GET http://localhost:4000/api/attendance/today
+
+### Clock in
+POST http://localhost:4000/api/attendance/clock-in
+
+### Clock out
+POST http://localhost:4000/api/attendance/clock-out
+
+### History (defaults to this month)
+GET http://localhost:4000/api/attendance/history
+
+### History for a date range
+GET http://localhost:4000/api/attendance/history?from=2026-12-01&to=2026-12-31
+
+### Request a correction (as John)
+POST http://localhost:4000/api/corrections
+Content-Type: application/json
+
+{ "workDate": "2026-12-21", "clockIn": "09:00", "clockOut": "18:00", "reason": "Forgot to clock in" }
+
+### My requests
+GET http://localhost:4000/api/corrections
+
+### Log in as admin
+POST http://localhost:4000/api/auth/login
+Content-Type: application/json
+
+{ "email": "admin@worktrack.test", "password": "Password123!" }
+
+### Pending requests (admin)
+GET http://localhost:4000/api/admin/corrections?status=PENDING
+
+### Approve (replace REQUEST_ID)
+POST http://localhost:4000/api/admin/corrections/REQUEST_ID/approve
+
+### Add a holiday (admin)
+POST http://localhost:4000/api/admin/holidays
+Content-Type: application/json
+
+{ "date": "2026-12-25", "name": "Christmas Day" }
+
+### Leave balances
+GET http://localhost:4000/api/leaves/balances
+
+### Request leave (as John)
+POST http://localhost:4000/api/leaves
+Content-Type: application/json
+
+{ "type": "ANNUAL", "startDate": "2026-12-28", "endDate": "2026-12-29", "reason": "Family trip" }
+
+### Pending leave (admin)
+GET http://localhost:4000/api/admin/leaves?status=PENDING
+
+### Approve (replace REQUEST_ID)
+POST http://localhost:4000/api/admin/leaves/REQUEST_ID/approve

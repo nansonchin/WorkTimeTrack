@@ -28,6 +28,9 @@ model User {
   attendances Attendance[]
   corrections Correction[] @relation("requester")
   reviews     Correction[] @relation("reviewer")
+
+  leaves       LeaveRequest[] @relation("leaveRequester")
+  leaveReviews LeaveRequest[] @relation("leaveReviewer")
 }
 
 model Attendance {
@@ -73,4 +76,42 @@ model Correction {
   previousClockOutAt DateTime?
 
   createdAt DateTime @default(now())
+}
+
+enum LeaveType {
+  ANNUAL
+  MEDICAL
+}
+
+enum LeaveStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  CANCELLED
+}
+
+model LeaveRequest {
+  id        String    @id @default(cuid())
+  userId    String
+  user      User      @relation("leaveRequester", fields: [userId], references: [id], onDelete: Cascade)
+  type      LeaveType
+  startDate String
+  endDate   String
+  // Working days, calculated when the request is submitted
+  days      Int
+  reason    String
+  status    LeaveStatus @default(PENDING)
+
+  reviewerId String?
+  reviewer   User?     @relation("leaveReviewer", fields: [reviewerId], references: [id])
+  reviewNote String?
+  reviewedAt DateTime?
+  createdAt  DateTime  @default(now())
+
+  @@index([userId, startDate])
+}
+
+model Holiday {
+  date String @id
+  name String
 }

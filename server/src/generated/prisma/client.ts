@@ -56,3 +56,13 @@ export type Attendance = Prisma.AttendanceModel
  * 
  */
 export type Correction = Prisma.CorrectionModel
+/**
+ * Model LeaveRequest
+ * 
+ */
+export type LeaveRequest = Prisma.LeaveRequestModel
+/**
+ * Model Holiday
+ * 
+ */
+export type Holiday = Prisma.HolidayModel

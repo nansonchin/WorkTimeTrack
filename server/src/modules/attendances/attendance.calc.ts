@@ -7,29 +7,20 @@ interface Times {
   clockOutAt: Date | null;
 }
 
-export function summarize({ workDate, clockInAt, clockOutAt }: Times) {
+export function summarize({ workDate, clockInAt, clockOutAt }: Times, isHoliday = false,) {
   const { start, end, lunchStart, lunchEnd, restDays } = workRules;
-  const isRestDay = restDays.includes(new Date(workDate).getUTCDay());
+  const isRestDay =
+    isHoliday || restDays.includes(new Date(workDate).getUTCDay());
 
   const inAt = toMinutesOfDay(clockInAt);
   const lateMinutes = isRestDay ? 0 : Math.max(0, inAt - start);
 
   if (!clockOutAt) {
-    return {
-      isRestDay,
-      lateMinutes,
-      workedMinutes: null,
-      overtimeMinutes: null,
-    };
+    return { isRestDay, lateMinutes, workedMinutes: null, overtimeMinutes: null };
   }
 
   const outAt = toMinutesOfDay(clockOutAt);
-
-  const lunch = Math.max(
-    0,
-    Math.min(outAt, lunchEnd) - Math.max(inAt, lunchStart),
-  );
-
+  const lunch = Math.max(0, Math.min(outAt, lunchEnd) - Math.max(inAt, lunchStart));
   const workedMinutes = outAt - inAt - lunch;
 
   const overtimeMinutes = isRestDay

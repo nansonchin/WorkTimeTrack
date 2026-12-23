@@ -2,6 +2,7 @@ import { Prisma } from "../../generated/prisma/client.js";
 import { AppError } from "../../lib/app-error.js";
 import { prisma } from "../../lib/prisma.js";
 import { toWorkDate } from "../../lib/workDate.js";
+import { getHolidayDates } from "../holiday/holiday.service.js";
 import { HistoryQuery } from "./attendace.schema.js";
 import { summarize } from "./attendance.calc.js";
 
@@ -13,7 +14,14 @@ function findByDate(userId: string, workDate: string) {
 
 export async function getToday(userId: string) {
   const record = await findByDate(userId, toWorkDate(new Date()));
-  return record && { ...record, ...summarize(record) };
+  if (!record) {
+    return null;
+  }
+
+  const holidays = await getHolidayDates(record.workDate, record.workDate);
+  return (
+    record && { ...record, ...summarize(record, holidays.has(record.workDate)) }
+  );
 }
 
 export async function getHistory(userId: string, query: HistoryQuery) {
@@ -31,7 +39,12 @@ export async function getHistory(userId: string, query: HistoryQuery) {
     },
   });
 
-  const records = rows.map((row) => ({ ...row, ...summarize(row) }));
+  const holidays = await getHolidayDates(from, to);
+
+  const records = rows.map((row) => ({
+    ...row,
+    ...summarize(row, holidays.has(row.workDate)),
+  }));
   const totals = {
     daysAttended: records.length,
     lateDays: records.filter((r) => r.lateMinutes > 0).length,
@@ -42,7 +55,7 @@ export async function getHistory(userId: string, query: HistoryQuery) {
     ),
   };
 
-  return {from,to,records,totals}
+  return { from, to, records, totals };
 }
 
 export async function clockIn(userId: string) {

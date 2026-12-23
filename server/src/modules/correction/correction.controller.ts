@@ -7,15 +7,7 @@ import {
   reviewSchema,
 } from "./correction.schema.js";
 import * as correctionService from "./correction.service.js";
-
-function parse<T extends z.ZodType>(schema: T, data: unknown, message: string) {
-  const result = schema.safeParse(data);
-  if (!result.success) {
-    throw new AppError(400, message);
-  }
-
-  return result.data;
-}
+import { parse } from "../../lib/validate.js";
 
 export const create: RequestHandler = async (req, res) => {
   const input = parse(

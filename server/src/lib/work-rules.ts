@@ -6,4 +6,5 @@ export const workRules = {
   lunchStart: at(12),
   lunchEnd: at(13),
   restDays: [0, 6], // Sunday, Saturday
+   leaveEntitlement: { ANNUAL: 18, MEDICAL: 16 },
 };

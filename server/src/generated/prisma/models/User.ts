@@ -225,6 +225,8 @@ export type UserWhereInput = {
   attendances?: Prisma.AttendanceListRelationFilter
   corrections?: Prisma.CorrectionListRelationFilter
   reviews?: Prisma.CorrectionListRelationFilter
+  leaves?: Prisma.LeaveRequestListRelationFilter
+  leaveReviews?: Prisma.LeaveRequestListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -241,6 +243,8 @@ export type UserOrderByWithRelationInput = {
   attendances?: Prisma.AttendanceOrderByRelationAggregateInput
   corrections?: Prisma.CorrectionOrderByRelationAggregateInput
   reviews?: Prisma.CorrectionOrderByRelationAggregateInput
+  leaves?: Prisma.LeaveRequestOrderByRelationAggregateInput
+  leaveReviews?: Prisma.LeaveRequestOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -260,6 +264,8 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   attendances?: Prisma.AttendanceListRelationFilter
   corrections?: Prisma.CorrectionListRelationFilter
   reviews?: Prisma.CorrectionListRelationFilter
+  leaves?: Prisma.LeaveRequestListRelationFilter
+  leaveReviews?: Prisma.LeaveRequestListRelationFilter
 }, "id" | "employeeNo" | "email">
 
 export type UserOrderByWithAggregationInput = {
@@ -308,6 +314,8 @@ export type UserCreateInput = {
   attendances?: Prisma.AttendanceCreateNestedManyWithoutUserInput
   corrections?: Prisma.CorrectionCreateNestedManyWithoutUserInput
   reviews?: Prisma.CorrectionCreateNestedManyWithoutReviewerInput
+  leaves?: Prisma.LeaveRequestCreateNestedManyWithoutUserInput
+  leaveReviews?: Prisma.LeaveRequestCreateNestedManyWithoutReviewerInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -324,6 +332,8 @@ export type UserUncheckedCreateInput = {
   attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutUserInput
   corrections?: Prisma.CorrectionUncheckedCreateNestedManyWithoutUserInput
   reviews?: Prisma.CorrectionUncheckedCreateNestedManyWithoutReviewerInput
+  leaves?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutUserInput
+  leaveReviews?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutReviewerInput
 }
 
 export type UserUpdateInput = {
@@ -340,6 +350,8 @@ export type UserUpdateInput = {
   attendances?: Prisma.AttendanceUpdateManyWithoutUserNestedInput
   corrections?: Prisma.CorrectionUpdateManyWithoutUserNestedInput
   reviews?: Prisma.CorrectionUpdateManyWithoutReviewerNestedInput
+  leaves?: Prisma.LeaveRequestUpdateManyWithoutUserNestedInput
+  leaveReviews?: Prisma.LeaveRequestUpdateManyWithoutReviewerNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -356,6 +368,8 @@ export type UserUncheckedUpdateInput = {
   attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutUserNestedInput
   corrections?: Prisma.CorrectionUncheckedUpdateManyWithoutUserNestedInput
   reviews?: Prisma.CorrectionUncheckedUpdateManyWithoutReviewerNestedInput
+  leaves?: Prisma.LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
+  leaveReviews?: Prisma.LeaveRequestUncheckedUpdateManyWithoutReviewerNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -502,6 +516,36 @@ export type UserUpdateOneWithoutReviewsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutReviewsInput, Prisma.UserUpdateWithoutReviewsInput>, Prisma.UserUncheckedUpdateWithoutReviewsInput>
 }
 
+export type UserCreateNestedOneWithoutLeavesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutLeavesInput, Prisma.UserUncheckedCreateWithoutLeavesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutLeavesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutLeaveReviewsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutLeaveReviewsInput, Prisma.UserUncheckedCreateWithoutLeaveReviewsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutLeaveReviewsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutLeavesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutLeavesInput, Prisma.UserUncheckedCreateWithoutLeavesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutLeavesInput
+  upsert?: Prisma.UserUpsertWithoutLeavesInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutLeavesInput, Prisma.UserUpdateWithoutLeavesInput>, Prisma.UserUncheckedUpdateWithoutLeavesInput>
+}
+
+export type UserUpdateOneWithoutLeaveReviewsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutLeaveReviewsInput, Prisma.UserUncheckedCreateWithoutLeaveReviewsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutLeaveReviewsInput
+  upsert?: Prisma.UserUpsertWithoutLeaveReviewsInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutLeaveReviewsInput, Prisma.UserUpdateWithoutLeaveReviewsInput>, Prisma.UserUncheckedUpdateWithoutLeaveReviewsInput>
+}
+
 export type UserCreateWithoutAttendancesInput = {
   id?: string
   employeeNo: string
@@ -515,6 +559,8 @@ export type UserCreateWithoutAttendancesInput = {
   updatedAt?: Date | string
   corrections?: Prisma.CorrectionCreateNestedManyWithoutUserInput
   reviews?: Prisma.CorrectionCreateNestedManyWithoutReviewerInput
+  leaves?: Prisma.LeaveRequestCreateNestedManyWithoutUserInput
+  leaveReviews?: Prisma.LeaveRequestCreateNestedManyWithoutReviewerInput
 }
 
 export type UserUncheckedCreateWithoutAttendancesInput = {
@@ -530,6 +576,8 @@ export type UserUncheckedCreateWithoutAttendancesInput = {
   updatedAt?: Date | string
   corrections?: Prisma.CorrectionUncheckedCreateNestedManyWithoutUserInput
   reviews?: Prisma.CorrectionUncheckedCreateNestedManyWithoutReviewerInput
+  leaves?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutUserInput
+  leaveReviews?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutReviewerInput
 }
 
 export type UserCreateOrConnectWithoutAttendancesInput = {
@@ -561,6 +609,8 @@ export type UserUpdateWithoutAttendancesInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   corrections?: Prisma.CorrectionUpdateManyWithoutUserNestedInput
   reviews?: Prisma.CorrectionUpdateManyWithoutReviewerNestedInput
+  leaves?: Prisma.LeaveRequestUpdateManyWithoutUserNestedInput
+  leaveReviews?: Prisma.LeaveRequestUpdateManyWithoutReviewerNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAttendancesInput = {
@@ -576,6 +626,8 @@ export type UserUncheckedUpdateWithoutAttendancesInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   corrections?: Prisma.CorrectionUncheckedUpdateManyWithoutUserNestedInput
   reviews?: Prisma.CorrectionUncheckedUpdateManyWithoutReviewerNestedInput
+  leaves?: Prisma.LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
+  leaveReviews?: Prisma.LeaveRequestUncheckedUpdateManyWithoutReviewerNestedInput
 }
 
 export type UserCreateWithoutCorrectionsInput = {
@@ -591,6 +643,8 @@ export type UserCreateWithoutCorrectionsInput = {
   updatedAt?: Date | string
   attendances?: Prisma.AttendanceCreateNestedManyWithoutUserInput
   reviews?: Prisma.CorrectionCreateNestedManyWithoutReviewerInput
+  leaves?: Prisma.LeaveRequestCreateNestedManyWithoutUserInput
+  leaveReviews?: Prisma.LeaveRequestCreateNestedManyWithoutReviewerInput
 }
 
 export type UserUncheckedCreateWithoutCorrectionsInput = {
@@ -606,6 +660,8 @@ export type UserUncheckedCreateWithoutCorrectionsInput = {
   updatedAt?: Date | string
   attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutUserInput
   reviews?: Prisma.CorrectionUncheckedCreateNestedManyWithoutReviewerInput
+  leaves?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutUserInput
+  leaveReviews?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutReviewerInput
 }
 
 export type UserCreateOrConnectWithoutCorrectionsInput = {
@@ -626,6 +682,8 @@ export type UserCreateWithoutReviewsInput = {
   updatedAt?: Date | string
   attendances?: Prisma.AttendanceCreateNestedManyWithoutUserInput
   corrections?: Prisma.CorrectionCreateNestedManyWithoutUserInput
+  leaves?: Prisma.LeaveRequestCreateNestedManyWithoutUserInput
+  leaveReviews?: Prisma.LeaveRequestCreateNestedManyWithoutReviewerInput
 }
 
 export type UserUncheckedCreateWithoutReviewsInput = {
@@ -641,6 +699,8 @@ export type UserUncheckedCreateWithoutReviewsInput = {
   updatedAt?: Date | string
   attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutUserInput
   corrections?: Prisma.CorrectionUncheckedCreateNestedManyWithoutUserInput
+  leaves?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutUserInput
+  leaveReviews?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutReviewerInput
 }
 
 export type UserCreateOrConnectWithoutReviewsInput = {
@@ -672,6 +732,8 @@ export type UserUpdateWithoutCorrectionsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   attendances?: Prisma.AttendanceUpdateManyWithoutUserNestedInput
   reviews?: Prisma.CorrectionUpdateManyWithoutReviewerNestedInput
+  leaves?: Prisma.LeaveRequestUpdateManyWithoutUserNestedInput
+  leaveReviews?: Prisma.LeaveRequestUpdateManyWithoutReviewerNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCorrectionsInput = {
@@ -687,6 +749,8 @@ export type UserUncheckedUpdateWithoutCorrectionsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutUserNestedInput
   reviews?: Prisma.CorrectionUncheckedUpdateManyWithoutReviewerNestedInput
+  leaves?: Prisma.LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
+  leaveReviews?: Prisma.LeaveRequestUncheckedUpdateManyWithoutReviewerNestedInput
 }
 
 export type UserUpsertWithoutReviewsInput = {
@@ -713,6 +777,8 @@ export type UserUpdateWithoutReviewsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   attendances?: Prisma.AttendanceUpdateManyWithoutUserNestedInput
   corrections?: Prisma.CorrectionUpdateManyWithoutUserNestedInput
+  leaves?: Prisma.LeaveRequestUpdateManyWithoutUserNestedInput
+  leaveReviews?: Prisma.LeaveRequestUpdateManyWithoutReviewerNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReviewsInput = {
@@ -728,6 +794,176 @@ export type UserUncheckedUpdateWithoutReviewsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutUserNestedInput
   corrections?: Prisma.CorrectionUncheckedUpdateManyWithoutUserNestedInput
+  leaves?: Prisma.LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
+  leaveReviews?: Prisma.LeaveRequestUncheckedUpdateManyWithoutReviewerNestedInput
+}
+
+export type UserCreateWithoutLeavesInput = {
+  id?: string
+  employeeNo: string
+  email: string
+  passwordHash: string
+  name: string
+  department: string
+  position: string
+  role?: $Enums.Role
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  attendances?: Prisma.AttendanceCreateNestedManyWithoutUserInput
+  corrections?: Prisma.CorrectionCreateNestedManyWithoutUserInput
+  reviews?: Prisma.CorrectionCreateNestedManyWithoutReviewerInput
+  leaveReviews?: Prisma.LeaveRequestCreateNestedManyWithoutReviewerInput
+}
+
+export type UserUncheckedCreateWithoutLeavesInput = {
+  id?: string
+  employeeNo: string
+  email: string
+  passwordHash: string
+  name: string
+  department: string
+  position: string
+  role?: $Enums.Role
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutUserInput
+  corrections?: Prisma.CorrectionUncheckedCreateNestedManyWithoutUserInput
+  reviews?: Prisma.CorrectionUncheckedCreateNestedManyWithoutReviewerInput
+  leaveReviews?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutReviewerInput
+}
+
+export type UserCreateOrConnectWithoutLeavesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutLeavesInput, Prisma.UserUncheckedCreateWithoutLeavesInput>
+}
+
+export type UserCreateWithoutLeaveReviewsInput = {
+  id?: string
+  employeeNo: string
+  email: string
+  passwordHash: string
+  name: string
+  department: string
+  position: string
+  role?: $Enums.Role
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  attendances?: Prisma.AttendanceCreateNestedManyWithoutUserInput
+  corrections?: Prisma.CorrectionCreateNestedManyWithoutUserInput
+  reviews?: Prisma.CorrectionCreateNestedManyWithoutReviewerInput
+  leaves?: Prisma.LeaveRequestCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutLeaveReviewsInput = {
+  id?: string
+  employeeNo: string
+  email: string
+  passwordHash: string
+  name: string
+  department: string
+  position: string
+  role?: $Enums.Role
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutUserInput
+  corrections?: Prisma.CorrectionUncheckedCreateNestedManyWithoutUserInput
+  reviews?: Prisma.CorrectionUncheckedCreateNestedManyWithoutReviewerInput
+  leaves?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutLeaveReviewsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutLeaveReviewsInput, Prisma.UserUncheckedCreateWithoutLeaveReviewsInput>
+}
+
+export type UserUpsertWithoutLeavesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutLeavesInput, Prisma.UserUncheckedUpdateWithoutLeavesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutLeavesInput, Prisma.UserUncheckedCreateWithoutLeavesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutLeavesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutLeavesInput, Prisma.UserUncheckedUpdateWithoutLeavesInput>
+}
+
+export type UserUpdateWithoutLeavesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  employeeNo?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  department?: Prisma.StringFieldUpdateOperationsInput | string
+  position?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  attendances?: Prisma.AttendanceUpdateManyWithoutUserNestedInput
+  corrections?: Prisma.CorrectionUpdateManyWithoutUserNestedInput
+  reviews?: Prisma.CorrectionUpdateManyWithoutReviewerNestedInput
+  leaveReviews?: Prisma.LeaveRequestUpdateManyWithoutReviewerNestedInput
+}
+
+export type UserUncheckedUpdateWithoutLeavesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  employeeNo?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  department?: Prisma.StringFieldUpdateOperationsInput | string
+  position?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutUserNestedInput
+  corrections?: Prisma.CorrectionUncheckedUpdateManyWithoutUserNestedInput
+  reviews?: Prisma.CorrectionUncheckedUpdateManyWithoutReviewerNestedInput
+  leaveReviews?: Prisma.LeaveRequestUncheckedUpdateManyWithoutReviewerNestedInput
+}
+
+export type UserUpsertWithoutLeaveReviewsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutLeaveReviewsInput, Prisma.UserUncheckedUpdateWithoutLeaveReviewsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutLeaveReviewsInput, Prisma.UserUncheckedCreateWithoutLeaveReviewsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutLeaveReviewsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutLeaveReviewsInput, Prisma.UserUncheckedUpdateWithoutLeaveReviewsInput>
+}
+
+export type UserUpdateWithoutLeaveReviewsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  employeeNo?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  department?: Prisma.StringFieldUpdateOperationsInput | string
+  position?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  attendances?: Prisma.AttendanceUpdateManyWithoutUserNestedInput
+  corrections?: Prisma.CorrectionUpdateManyWithoutUserNestedInput
+  reviews?: Prisma.CorrectionUpdateManyWithoutReviewerNestedInput
+  leaves?: Prisma.LeaveRequestUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutLeaveReviewsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  employeeNo?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  department?: Prisma.StringFieldUpdateOperationsInput | string
+  position?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutUserNestedInput
+  corrections?: Prisma.CorrectionUncheckedUpdateManyWithoutUserNestedInput
+  reviews?: Prisma.CorrectionUncheckedUpdateManyWithoutReviewerNestedInput
+  leaves?: Prisma.LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
 }
 
 
@@ -739,12 +975,16 @@ export type UserCountOutputType = {
   attendances: number
   corrections: number
   reviews: number
+  leaves: number
+  leaveReviews: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   attendances?: boolean | UserCountOutputTypeCountAttendancesArgs
   corrections?: boolean | UserCountOutputTypeCountCorrectionsArgs
   reviews?: boolean | UserCountOutputTypeCountReviewsArgs
+  leaves?: boolean | UserCountOutputTypeCountLeavesArgs
+  leaveReviews?: boolean | UserCountOutputTypeCountLeaveReviewsArgs
 }
 
 /**
@@ -778,6 +1018,20 @@ export type UserCountOutputTypeCountReviewsArgs<ExtArgs extends runtime.Types.Ex
   where?: Prisma.CorrectionWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountLeavesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.LeaveRequestWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountLeaveReviewsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.LeaveRequestWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -793,6 +1047,8 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   attendances?: boolean | Prisma.User$attendancesArgs<ExtArgs>
   corrections?: boolean | Prisma.User$correctionsArgs<ExtArgs>
   reviews?: boolean | Prisma.User$reviewsArgs<ExtArgs>
+  leaves?: boolean | Prisma.User$leavesArgs<ExtArgs>
+  leaveReviews?: boolean | Prisma.User$leaveReviewsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -840,6 +1096,8 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   attendances?: boolean | Prisma.User$attendancesArgs<ExtArgs>
   corrections?: boolean | Prisma.User$correctionsArgs<ExtArgs>
   reviews?: boolean | Prisma.User$reviewsArgs<ExtArgs>
+  leaves?: boolean | Prisma.User$leavesArgs<ExtArgs>
+  leaveReviews?: boolean | Prisma.User$leaveReviewsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -851,6 +1109,8 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     attendances: Prisma.$AttendancePayload<ExtArgs>[]
     corrections: Prisma.$CorrectionPayload<ExtArgs>[]
     reviews: Prisma.$CorrectionPayload<ExtArgs>[]
+    leaves: Prisma.$LeaveRequestPayload<ExtArgs>[]
+    leaveReviews: Prisma.$LeaveRequestPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1260,6 +1520,8 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   attendances<T extends Prisma.User$attendancesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$attendancesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AttendancePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   corrections<T extends Prisma.User$correctionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$correctionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CorrectionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   reviews<T extends Prisma.User$reviewsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$reviewsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CorrectionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  leaves<T extends Prisma.User$leavesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$leavesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LeaveRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  leaveReviews<T extends Prisma.User$leaveReviewsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$leaveReviewsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LeaveRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1761,6 +2023,54 @@ export type User$reviewsArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
   take?: number
   skip?: number
   distinct?: Prisma.CorrectionScalarFieldEnum | Prisma.CorrectionScalarFieldEnum[]
+}
+
+/**
+ * User.leaves
+ */
+export type User$leavesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the LeaveRequest
+   */
+  select?: Prisma.LeaveRequestSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the LeaveRequest
+   */
+  omit?: Prisma.LeaveRequestOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.LeaveRequestInclude<ExtArgs> | null
+  where?: Prisma.LeaveRequestWhereInput
+  orderBy?: Prisma.LeaveRequestOrderByWithRelationInput | Prisma.LeaveRequestOrderByWithRelationInput[]
+  cursor?: Prisma.LeaveRequestWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.LeaveRequestScalarFieldEnum | Prisma.LeaveRequestScalarFieldEnum[]
+}
+
+/**
+ * User.leaveReviews
+ */
+export type User$leaveReviewsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the LeaveRequest
+   */
+  select?: Prisma.LeaveRequestSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the LeaveRequest
+   */
+  omit?: Prisma.LeaveRequestOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.LeaveRequestInclude<ExtArgs> | null
+  where?: Prisma.LeaveRequestWhereInput
+  orderBy?: Prisma.LeaveRequestOrderByWithRelationInput | Prisma.LeaveRequestOrderByWithRelationInput[]
+  cursor?: Prisma.LeaveRequestWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.LeaveRequestScalarFieldEnum | Prisma.LeaveRequestScalarFieldEnum[]
 }
 
 /**
