@@ -1,0 +1,43 @@
+.filters{
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+
+   button {
+    min-height: 44px;
+    background: transparent;
+    border: 1px solid rgba(63, 184, 255, 0.4);
+    color: var(--muted);
+    cursor: pointer;
+  }
+
+  button[aria-pressed = "true"]{
+   color: var(--text);
+    border-color: var(--line);
+    box-shadow: 0 0 12px var(--glow);
+  }
+}
+
+.record{
+    padding: 0.75rem 1rem;
+      background: var(--panel);
+  border-left: 3px solid var(--line);
+   summary {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+    min-height: 44px;
+    cursor: pointer;
+  }
+  p { margin-top: 0.5rem; }
+  button { width: 100%; margin-top: 0.75rem; }
+}
+
+.late { color: var(--danger); }
+
+.requests {
+  [data-status="PENDING"] { color: #ffd166; }
+  [data-status="APPROVED"] { color: #6ee7a8; }
+  [data-status="REJECTED"] { color: var(--danger); }
+}

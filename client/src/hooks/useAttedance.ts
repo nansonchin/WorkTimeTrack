@@ -21,7 +21,9 @@ export function useToday() {
         serverTime: string;
       }>("/attendance/today");
       return { ...data, offsetMs: Date.parse(data.serverTime) - Date.now() };
+      
     },
+    refetchInterval: 60_000,
   });
 }
 
