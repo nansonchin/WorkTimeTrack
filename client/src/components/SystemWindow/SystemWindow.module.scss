@@ -1,0 +1,38 @@
+.window{
+    position: relative;
+    padding:2rem 1.25rem;
+     background: var(--panel);
+  border: 1px solid rgba(63, 184, 255, 0.35);
+  box-shadow: inset 0 0 32px rgba(63, 184, 255, 0.18);
+  animation: open 0.3s ease-out;
+
+  &::before,
+  &::after{
+    content:"";
+    position:absolute;
+     left: -8px;
+    right: -8px;
+    height: 4px;
+      background: var(--text);
+    box-shadow: 0 0 8px 2px var(--line), 0 0 24px 6px var(--glow);
+  }
+    &::before { top: -2px; }
+  &::after { bottom: -2px; }
+}
+
+.title{
+    margin-bottom: 1.5rem;
+    padding:0.25rem 0.75rem;
+    border:1px solid var(--line);
+    text-align: center;
+      font-size: 1.375rem;
+  text-shadow: 0 0 10px var(--line);
+}
+
+@keyframes open {
+  from { opacity: 0; transform: scaleY(0.05); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .window { animation: none; }
+}
