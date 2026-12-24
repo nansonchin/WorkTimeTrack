@@ -7,7 +7,7 @@ const password = "Password123!";
 const passwordHash = await bcrypt.hash(password, 12);
 
 await prisma.user.upsert({
-  where: { email: "john@worktrack.test" },
+  where: { email: " " },
   update: {},
   create: {
     employeeNo: "EMP001",

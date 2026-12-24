@@ -1,7 +1,9 @@
 import { Navigate, Route, Routes } from "react-router";
 import { useCurrentUser } from "./hooks/useAuth";
 import { LoginPage } from "./pages/LoginPage";
-import { HomePage } from "./pages/HomePage";
+import { HomePage } from "./pages/HomePage/HomePage";
+import { AppLayout } from "./layouts/AppLayout/Applayout";
+import { ProfilePage } from "./pages/ProfilePage";
 
 export function App() {
   const { data: user, isPending, error } = useCurrentUser();
@@ -17,18 +19,20 @@ export function App() {
       </p>
     );
 
+  if (!user) {
+    return (
+      <Routes>
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="*" element={<Navigate to="/login" replace />} />
+      </Routes>
+    );
+  }
   return (
     <Routes>
-      <Route
-        path="/"
-        element={
-          user ? <HomePage user={user} /> : <Navigate to="/login" replace />
-        }
-      />
-      <Route
-        path="/login"
-        element={user ? <Navigate to="/" replace /> : <LoginPage />}
-      />
+      <Route element={<AppLayout />}>
+        <Route index element={<HomePage user={user} />} />
+        <Route path="profile" element={<ProfilePage user={user} />} />
+      </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );
