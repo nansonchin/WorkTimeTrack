@@ -1,0 +1,23 @@
+.remaining{
+    text-align: center;
+    font-size:2.5rem;
+    font-weight: 700;
+      text-shadow: 0 0 14px var(--line);
+  small { font-size: 1rem; }
+}
+
+.muted { color: var(--muted); text-align: center; }
+.error { color: var(--danger); }
+
+.card {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  background: var(--panel);
+  border-left: 3px solid var(--line);
+
+  [data-status="PENDING"] { color: #ffd166; }
+  [data-status="APPROVED"] { color: #6ee7a8; }
+  [data-status="REJECTED"] { color: var(--danger); }
+  [data-status="CANCELLED"] { color: var(--muted); }
+}

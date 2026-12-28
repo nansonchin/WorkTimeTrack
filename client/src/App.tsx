@@ -5,6 +5,7 @@ import { HomePage } from "./pages/HomePage/HomePage";
 import { AppLayout } from "./layouts/AppLayout/Applayout";
 import { ProfilePage } from "./pages/ProfilePage";
 import { HistoryPage } from "./pages/HistoryPage/HistoryPage";
+import { LeavePage } from "./pages/LeavePage/LeavePage";
 
 export function App() {
   const { data: user, isPending, error } = useCurrentUser();
@@ -32,7 +33,8 @@ export function App() {
     <Routes>
       <Route element={<AppLayout />}>
         <Route index element={<HomePage user={user} />} />
-         <Route path="history" element={<HistoryPage />} />
+        <Route path="history" element={<HistoryPage />} />
+        <Route path="leave" element={<LeavePage />} />
         <Route path="profile" element={<ProfilePage user={user} />} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
