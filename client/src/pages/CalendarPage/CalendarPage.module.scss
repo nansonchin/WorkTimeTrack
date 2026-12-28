@@ -1,0 +1,42 @@
+.header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    
+    button{
+        width: 44px;
+        height: 44px;
+        background: transparent;
+        border: 1px solid var(--line);
+        color: var(--text);
+        cursor: pointer;
+    }
+}
+
+.grid{
+    display: grid;
+    grid-template-columns: repeat(7,1fr);
+    gap:4px;
+}
+
+
+.weekday, .legend { text-align: center; color: var(--muted); }
+
+.day {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  min-height: 52px;
+  background: var(--panel);
+  border: 1px solid transparent;
+  color: var(--text);
+  cursor: pointer;
+
+  small { height: 1rem; line-height: 1rem; color: var(--line); }
+
+  &[aria-current="date"] { border-color: var(--muted); }
+  &[aria-pressed="true"] {
+    border-color: var(--line);
+    box-shadow: 0 0 12px var(--glow);
+  }
+}

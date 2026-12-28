@@ -6,6 +6,8 @@ import { AppLayout } from "./layouts/AppLayout/Applayout";
 import { ProfilePage } from "./pages/ProfilePage";
 import { HistoryPage } from "./pages/HistoryPage/HistoryPage";
 import { LeavePage } from "./pages/LeavePage/LeavePage";
+import { CalendarPage } from "./pages/CalendarPage/CalendarPage";
+import { AdminPage } from "./pages/AdminPage/AdminPage";
 
 export function App() {
   const { data: user, isPending, error } = useCurrentUser();
@@ -34,7 +36,9 @@ export function App() {
       <Route element={<AppLayout />}>
         <Route index element={<HomePage user={user} />} />
         <Route path="history" element={<HistoryPage />} />
+        <Route path="calendar" element={<CalendarPage/>}/>
         <Route path="leave" element={<LeavePage />} />
+        {user.role === "ADMIN" && <Route path="admin" element={<AdminPage />} />}
         <Route path="profile" element={<ProfilePage user={user} />} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
