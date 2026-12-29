@@ -3,7 +3,7 @@ import { useCurrentUser } from "./hooks/useAuth";
 import { LoginPage } from "./pages/LoginPage";
 import { HomePage } from "./pages/HomePage/HomePage";
 import { AppLayout } from "./layouts/AppLayout/Applayout";
-import { ProfilePage } from "./pages/ProfilePage";
+import { ProfilePage } from "./pages/ProfilePage/ProfilePage";
 import { HistoryPage } from "./pages/HistoryPage/HistoryPage";
 import { LeavePage } from "./pages/LeavePage/LeavePage";
 import { CalendarPage } from "./pages/CalendarPage/CalendarPage";

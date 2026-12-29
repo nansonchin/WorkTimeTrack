@@ -4,6 +4,9 @@ import { api, ApiError } from "../api/client";
 export interface User {
   name: string;
   employeeNo: string;
+  email:string;
+  department:string;
+  position:string;
   role: "EMPLOYEE" | "ADMIN";
 }
 

@@ -1,0 +1,25 @@
+.avatar{
+    display: grid;
+    place-items: center;
+    width: 88px;
+    height: 88px;
+    margin: 0 auto 1.25rem;
+    border: 2px solid var(--line);
+    border-radius: 50%;
+    font-size: 2rem;
+    font-weight: 700;
+    box-shadow: 0 0 18px var(--glow);
+}
+
+.details{
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap:0.5rem 1rem;
+    dt{
+        color:var(--muted)
+    }
+    dd{
+        text-align: right;
+        overflow-wrap:anywhere ;
+    }
+}
