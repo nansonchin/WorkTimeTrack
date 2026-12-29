@@ -1,44 +1,36 @@
 import { CookieOptions, RequestHandler } from "express";
-import { env } from "../../lib/env.js";
-import { getProfile, verifyCredentials } from "./auth.service.js";
-import { loginSchema } from "./auth.schema.js";
-import { AppError } from "../../lib/app-error.js";
-import { signToken } from "../../lib/token.js";
+import { changePasswordSchema, loginSchema } from "./auth.schema.js";
+import { parse } from "../../lib/validate.js";
+import * as authService from "./auth.service.js";
+import { cookieOptions, setSessionCookie } from "../../lib/session-cookie.js";
 
-const DAY = 24 * 60 * 60;
-
-const cookieOption: CookieOptions = {
-  httpOnly: true,
-  sameSite: "lax",
-  secure: env.NODE_ENV === "production",
-  path: "/",
-};
 
 export const login: RequestHandler = async (req, res) => {
-  const parsed = loginSchema.safeParse(req.body);
-  if (!parsed.success) {
-    throw new AppError(400, "Please enter a valid email and password");
-  }
+  const input = parse(loginSchema, req.body, "Please enter a valid email and password");
+  const { id, version } = await authService.verifyCredentials(input);
 
-  const userId = await verifyCredentials(parsed.data);
-  const { rememberMe } = parsed.data;
-  const lifetime = rememberMe ? 30 * DAY : DAY;
-
-  res.cookie("token",signToken(userId,lifetime),{
-    ...cookieOption,
-       ...(rememberMe && { maxAge: lifetime * 1000 }),
-
-  })
-  res.json({ user: await getProfile(userId) });
+  setSessionCookie(res, { userId: id, version, rememberMe: input.rememberMe });
+  res.json({ user: await authService.getProfile(id) });
 };
 
 export const logout: RequestHandler = (_req, res) => {
-  res.clearCookie("token", cookieOption);
+  res.clearCookie("token", cookieOptions);
   res.status(204).end();
 };
 
-export const me: RequestHandler = async (req, res) => {
-  res.json({
-    user: await getProfile(res.locals.userId),
-  });
+export const me: RequestHandler = async (_req, res) => {
+  res.json({ user: await authService.getProfile(res.locals.userId) });
+};
+
+export const changePassword: RequestHandler = async (req, res) => {
+  const { currentPassword, newPassword } = parse(
+    changePasswordSchema,
+    req.body,
+    "New password needs at least 8 characters and must differ from the current one",
+  );
+  const { userId, rememberMe } = res.locals;
+  const version = await authService.changePassword(userId, currentPassword, newPassword);
+
+  setSessionCookie(res, { userId, version, rememberMe });
+  res.status(204).end();
 };

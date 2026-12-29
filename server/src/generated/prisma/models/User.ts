@@ -20,8 +20,18 @@ export type UserModel = runtime.Types.Result.DefaultSelection<Prisma.$UserPayloa
 
 export type AggregateUser = {
   _count: UserCountAggregateOutputType | null
+  _avg: UserAvgAggregateOutputType | null
+  _sum: UserSumAggregateOutputType | null
   _min: UserMinAggregateOutputType | null
   _max: UserMaxAggregateOutputType | null
+}
+
+export type UserAvgAggregateOutputType = {
+  tokenVersion: number | null
+}
+
+export type UserSumAggregateOutputType = {
+  tokenVersion: number | null
 }
 
 export type UserMinAggregateOutputType = {
@@ -29,6 +39,7 @@ export type UserMinAggregateOutputType = {
   employeeNo: string | null
   email: string | null
   passwordHash: string | null
+  tokenVersion: number | null
   name: string | null
   department: string | null
   position: string | null
@@ -42,6 +53,7 @@ export type UserMaxAggregateOutputType = {
   employeeNo: string | null
   email: string | null
   passwordHash: string | null
+  tokenVersion: number | null
   name: string | null
   department: string | null
   position: string | null
@@ -55,6 +67,7 @@ export type UserCountAggregateOutputType = {
   employeeNo: number
   email: number
   passwordHash: number
+  tokenVersion: number
   name: number
   department: number
   position: number
@@ -65,11 +78,20 @@ export type UserCountAggregateOutputType = {
 }
 
 
+export type UserAvgAggregateInputType = {
+  tokenVersion?: true
+}
+
+export type UserSumAggregateInputType = {
+  tokenVersion?: true
+}
+
 export type UserMinAggregateInputType = {
   id?: true
   employeeNo?: true
   email?: true
   passwordHash?: true
+  tokenVersion?: true
   name?: true
   department?: true
   position?: true
@@ -83,6 +105,7 @@ export type UserMaxAggregateInputType = {
   employeeNo?: true
   email?: true
   passwordHash?: true
+  tokenVersion?: true
   name?: true
   department?: true
   position?: true
@@ -96,6 +119,7 @@ export type UserCountAggregateInputType = {
   employeeNo?: true
   email?: true
   passwordHash?: true
+  tokenVersion?: true
   name?: true
   department?: true
   position?: true
@@ -143,6 +167,18 @@ export type UserAggregateArgs<ExtArgs extends runtime.Types.Extensions.InternalA
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    * 
+   * Select which fields to average
+  **/
+  _avg?: UserAvgAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to sum
+  **/
+  _sum?: UserSumAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
    * Select which fields to find the minimum value
   **/
   _min?: UserMinAggregateInputType
@@ -173,6 +209,8 @@ export type UserGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
   take?: number
   skip?: number
   _count?: UserCountAggregateInputType | true
+  _avg?: UserAvgAggregateInputType
+  _sum?: UserSumAggregateInputType
   _min?: UserMinAggregateInputType
   _max?: UserMaxAggregateInputType
 }
@@ -182,6 +220,7 @@ export type UserGroupByOutputType = {
   employeeNo: string
   email: string
   passwordHash: string
+  tokenVersion: number
   name: string
   department: string
   position: string
@@ -189,6 +228,8 @@ export type UserGroupByOutputType = {
   createdAt: Date
   updatedAt: Date
   _count: UserCountAggregateOutputType | null
+  _avg: UserAvgAggregateOutputType | null
+  _sum: UserSumAggregateOutputType | null
   _min: UserMinAggregateOutputType | null
   _max: UserMaxAggregateOutputType | null
 }
@@ -216,6 +257,7 @@ export type UserWhereInput = {
   employeeNo?: Prisma.StringFilter<"User"> | string
   email?: Prisma.StringFilter<"User"> | string
   passwordHash?: Prisma.StringFilter<"User"> | string
+  tokenVersion?: Prisma.IntFilter<"User"> | number
   name?: Prisma.StringFilter<"User"> | string
   department?: Prisma.StringFilter<"User"> | string
   position?: Prisma.StringFilter<"User"> | string
@@ -234,6 +276,7 @@ export type UserOrderByWithRelationInput = {
   employeeNo?: Prisma.SortOrder
   email?: Prisma.SortOrder
   passwordHash?: Prisma.SortOrder
+  tokenVersion?: Prisma.SortOrder
   name?: Prisma.SortOrder
   department?: Prisma.SortOrder
   position?: Prisma.SortOrder
@@ -255,6 +298,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.UserWhereInput[]
   NOT?: Prisma.UserWhereInput | Prisma.UserWhereInput[]
   passwordHash?: Prisma.StringFilter<"User"> | string
+  tokenVersion?: Prisma.IntFilter<"User"> | number
   name?: Prisma.StringFilter<"User"> | string
   department?: Prisma.StringFilter<"User"> | string
   position?: Prisma.StringFilter<"User"> | string
@@ -273,6 +317,7 @@ export type UserOrderByWithAggregationInput = {
   employeeNo?: Prisma.SortOrder
   email?: Prisma.SortOrder
   passwordHash?: Prisma.SortOrder
+  tokenVersion?: Prisma.SortOrder
   name?: Prisma.SortOrder
   department?: Prisma.SortOrder
   position?: Prisma.SortOrder
@@ -280,8 +325,10 @@ export type UserOrderByWithAggregationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.UserCountOrderByAggregateInput
+  _avg?: Prisma.UserAvgOrderByAggregateInput
   _max?: Prisma.UserMaxOrderByAggregateInput
   _min?: Prisma.UserMinOrderByAggregateInput
+  _sum?: Prisma.UserSumOrderByAggregateInput
 }
 
 export type UserScalarWhereWithAggregatesInput = {
@@ -292,6 +339,7 @@ export type UserScalarWhereWithAggregatesInput = {
   employeeNo?: Prisma.StringWithAggregatesFilter<"User"> | string
   email?: Prisma.StringWithAggregatesFilter<"User"> | string
   passwordHash?: Prisma.StringWithAggregatesFilter<"User"> | string
+  tokenVersion?: Prisma.IntWithAggregatesFilter<"User"> | number
   name?: Prisma.StringWithAggregatesFilter<"User"> | string
   department?: Prisma.StringWithAggregatesFilter<"User"> | string
   position?: Prisma.StringWithAggregatesFilter<"User"> | string
@@ -305,6 +353,7 @@ export type UserCreateInput = {
   employeeNo: string
   email: string
   passwordHash: string
+  tokenVersion?: number
   name: string
   department: string
   position: string
@@ -323,6 +372,7 @@ export type UserUncheckedCreateInput = {
   employeeNo: string
   email: string
   passwordHash: string
+  tokenVersion?: number
   name: string
   department: string
   position: string
@@ -341,6 +391,7 @@ export type UserUpdateInput = {
   employeeNo?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
   department?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.StringFieldUpdateOperationsInput | string
@@ -359,6 +410,7 @@ export type UserUncheckedUpdateInput = {
   employeeNo?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
   department?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.StringFieldUpdateOperationsInput | string
@@ -377,6 +429,7 @@ export type UserCreateManyInput = {
   employeeNo: string
   email: string
   passwordHash: string
+  tokenVersion?: number
   name: string
   department: string
   position: string
@@ -390,6 +443,7 @@ export type UserUpdateManyMutationInput = {
   employeeNo?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
   department?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.StringFieldUpdateOperationsInput | string
@@ -403,6 +457,7 @@ export type UserUncheckedUpdateManyInput = {
   employeeNo?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
   department?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.StringFieldUpdateOperationsInput | string
@@ -416,6 +471,7 @@ export type UserCountOrderByAggregateInput = {
   employeeNo?: Prisma.SortOrder
   email?: Prisma.SortOrder
   passwordHash?: Prisma.SortOrder
+  tokenVersion?: Prisma.SortOrder
   name?: Prisma.SortOrder
   department?: Prisma.SortOrder
   position?: Prisma.SortOrder
@@ -424,11 +480,16 @@ export type UserCountOrderByAggregateInput = {
   updatedAt?: Prisma.SortOrder
 }
 
+export type UserAvgOrderByAggregateInput = {
+  tokenVersion?: Prisma.SortOrder
+}
+
 export type UserMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   employeeNo?: Prisma.SortOrder
   email?: Prisma.SortOrder
   passwordHash?: Prisma.SortOrder
+  tokenVersion?: Prisma.SortOrder
   name?: Prisma.SortOrder
   department?: Prisma.SortOrder
   position?: Prisma.SortOrder
@@ -442,12 +503,17 @@ export type UserMinOrderByAggregateInput = {
   employeeNo?: Prisma.SortOrder
   email?: Prisma.SortOrder
   passwordHash?: Prisma.SortOrder
+  tokenVersion?: Prisma.SortOrder
   name?: Prisma.SortOrder
   department?: Prisma.SortOrder
   position?: Prisma.SortOrder
   role?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+}
+
+export type UserSumOrderByAggregateInput = {
+  tokenVersion?: Prisma.SortOrder
 }
 
 export type UserScalarRelationFilter = {
@@ -462,6 +528,14 @@ export type UserNullableScalarRelationFilter = {
 
 export type StringFieldUpdateOperationsInput = {
   set?: string
+}
+
+export type IntFieldUpdateOperationsInput = {
+  set?: number
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
 }
 
 export type EnumRoleFieldUpdateOperationsInput = {
@@ -551,6 +625,7 @@ export type UserCreateWithoutAttendancesInput = {
   employeeNo: string
   email: string
   passwordHash: string
+  tokenVersion?: number
   name: string
   department: string
   position: string
@@ -568,6 +643,7 @@ export type UserUncheckedCreateWithoutAttendancesInput = {
   employeeNo: string
   email: string
   passwordHash: string
+  tokenVersion?: number
   name: string
   department: string
   position: string
@@ -601,6 +677,7 @@ export type UserUpdateWithoutAttendancesInput = {
   employeeNo?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
   department?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.StringFieldUpdateOperationsInput | string
@@ -618,6 +695,7 @@ export type UserUncheckedUpdateWithoutAttendancesInput = {
   employeeNo?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
   department?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.StringFieldUpdateOperationsInput | string
@@ -635,6 +713,7 @@ export type UserCreateWithoutCorrectionsInput = {
   employeeNo: string
   email: string
   passwordHash: string
+  tokenVersion?: number
   name: string
   department: string
   position: string
@@ -652,6 +731,7 @@ export type UserUncheckedCreateWithoutCorrectionsInput = {
   employeeNo: string
   email: string
   passwordHash: string
+  tokenVersion?: number
   name: string
   department: string
   position: string
@@ -674,6 +754,7 @@ export type UserCreateWithoutReviewsInput = {
   employeeNo: string
   email: string
   passwordHash: string
+  tokenVersion?: number
   name: string
   department: string
   position: string
@@ -691,6 +772,7 @@ export type UserUncheckedCreateWithoutReviewsInput = {
   employeeNo: string
   email: string
   passwordHash: string
+  tokenVersion?: number
   name: string
   department: string
   position: string
@@ -724,6 +806,7 @@ export type UserUpdateWithoutCorrectionsInput = {
   employeeNo?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
   department?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.StringFieldUpdateOperationsInput | string
@@ -741,6 +824,7 @@ export type UserUncheckedUpdateWithoutCorrectionsInput = {
   employeeNo?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
   department?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.StringFieldUpdateOperationsInput | string
@@ -769,6 +853,7 @@ export type UserUpdateWithoutReviewsInput = {
   employeeNo?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
   department?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.StringFieldUpdateOperationsInput | string
@@ -786,6 +871,7 @@ export type UserUncheckedUpdateWithoutReviewsInput = {
   employeeNo?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
   department?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.StringFieldUpdateOperationsInput | string
@@ -803,6 +889,7 @@ export type UserCreateWithoutLeavesInput = {
   employeeNo: string
   email: string
   passwordHash: string
+  tokenVersion?: number
   name: string
   department: string
   position: string
@@ -820,6 +907,7 @@ export type UserUncheckedCreateWithoutLeavesInput = {
   employeeNo: string
   email: string
   passwordHash: string
+  tokenVersion?: number
   name: string
   department: string
   position: string
@@ -842,6 +930,7 @@ export type UserCreateWithoutLeaveReviewsInput = {
   employeeNo: string
   email: string
   passwordHash: string
+  tokenVersion?: number
   name: string
   department: string
   position: string
@@ -859,6 +948,7 @@ export type UserUncheckedCreateWithoutLeaveReviewsInput = {
   employeeNo: string
   email: string
   passwordHash: string
+  tokenVersion?: number
   name: string
   department: string
   position: string
@@ -892,6 +982,7 @@ export type UserUpdateWithoutLeavesInput = {
   employeeNo?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
   department?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.StringFieldUpdateOperationsInput | string
@@ -909,6 +1000,7 @@ export type UserUncheckedUpdateWithoutLeavesInput = {
   employeeNo?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
   department?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.StringFieldUpdateOperationsInput | string
@@ -937,6 +1029,7 @@ export type UserUpdateWithoutLeaveReviewsInput = {
   employeeNo?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
   department?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.StringFieldUpdateOperationsInput | string
@@ -954,6 +1047,7 @@ export type UserUncheckedUpdateWithoutLeaveReviewsInput = {
   employeeNo?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
   department?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1038,6 +1132,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   employeeNo?: boolean
   email?: boolean
   passwordHash?: boolean
+  tokenVersion?: boolean
   name?: boolean
   department?: boolean
   position?: boolean
@@ -1057,6 +1152,7 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   employeeNo?: boolean
   email?: boolean
   passwordHash?: boolean
+  tokenVersion?: boolean
   name?: boolean
   department?: boolean
   position?: boolean
@@ -1070,6 +1166,7 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   employeeNo?: boolean
   email?: boolean
   passwordHash?: boolean
+  tokenVersion?: boolean
   name?: boolean
   department?: boolean
   position?: boolean
@@ -1083,6 +1180,7 @@ export type UserSelectScalar = {
   employeeNo?: boolean
   email?: boolean
   passwordHash?: boolean
+  tokenVersion?: boolean
   name?: boolean
   department?: boolean
   position?: boolean
@@ -1091,7 +1189,7 @@ export type UserSelectScalar = {
   updatedAt?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "employeeNo" | "email" | "passwordHash" | "name" | "department" | "position" | "role" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "employeeNo" | "email" | "passwordHash" | "tokenVersion" | "name" | "department" | "position" | "role" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   attendances?: boolean | Prisma.User$attendancesArgs<ExtArgs>
   corrections?: boolean | Prisma.User$correctionsArgs<ExtArgs>
@@ -1117,6 +1215,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     employeeNo: string
     email: string
     passwordHash: string
+    tokenVersion: number
     name: string
     department: string
     position: string
@@ -1555,6 +1654,7 @@ export interface UserFieldRefs {
   readonly employeeNo: Prisma.FieldRef<"User", 'String'>
   readonly email: Prisma.FieldRef<"User", 'String'>
   readonly passwordHash: Prisma.FieldRef<"User", 'String'>
+  readonly tokenVersion: Prisma.FieldRef<"User", 'Int'>
   readonly name: Prisma.FieldRef<"User", 'String'>
   readonly department: Prisma.FieldRef<"User", 'String'>
   readonly position: Prisma.FieldRef<"User", 'String'>

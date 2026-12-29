@@ -81,8 +81,6 @@ export function listOwn(userId: string) {
   });
 }
 
-
-
 export function listAll(status: LeaveStatusFilter) {
   return prisma.leaveRequest.findMany({
     where: status ? { status } : {},

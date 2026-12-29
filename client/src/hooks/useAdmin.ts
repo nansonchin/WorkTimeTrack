@@ -46,30 +46,34 @@ export function useReview(kind: Kind) {
         { note: input.note },
         "POST",
       ),
-      onSettled: () => client.invalidateQueries({ queryKey: ["admin", kind] }),
+    onSettled: () => client.invalidateQueries({ queryKey: ["admin", kind] }),
   });
 }
 
-export function useHolidays(){
-    return  useQuery({
-           queryKey: ["admin", "holidays"],
-    queryFn: async () => (await api<{ holidays: { date: string; name: string }[] }>("/holidays")).holidays,
-    })
+export function useHolidays() {
+  return useQuery({
+    queryKey: ["admin", "holidays"],
+    queryFn: async () =>
+      (await api<{ holidays: { date: string; name: string }[] }>("/holidays"))
+        .holidays,
+  });
 }
 
-export function useHolidayActions(){
-    const client = useQueryClient()
-      const onSuccess = () => {
+export function useHolidayActions() {
+  const client = useQueryClient();
+  const onSuccess = () => {
     client.invalidateQueries({ queryKey: ["admin", "holidays"] });
     client.invalidateQueries({ queryKey: ["day-info"] });
   };
   const add = useMutation({
-    mutationFn: (holiday: { date: string; name: string }) => api("/admin/holidays", holiday, "POST"),
+    mutationFn: (holiday: { date: string; name: string }) =>
+      api("/admin/holidays", holiday, "POST"),
     onSuccess,
   });
   const remove = useMutation({
-    mutationFn: (date: string) => api(`/admin/holidays/${date}`, undefined, "DELETE"),
+    mutationFn: (date: string) =>
+      api(`/admin/holidays/${date}`, undefined, "DELETE"),
     onSuccess,
   });
-   return { add, remove };
+  return { add, remove };
 }

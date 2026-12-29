@@ -48,3 +48,10 @@ export function useLogout() {
     },
   });
 }
+
+export function useChangePassword(){
+  return useMutation({
+    mutationFn:(values:{currentPassword:string;newPassword:string})=>
+      api("/auth/change-password",values,"POST")
+  })
+}

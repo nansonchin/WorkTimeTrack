@@ -5,6 +5,8 @@ import { requireAdmin } from "../../middlewares/require-admin.js";
 import { holidaySchema } from "./holiday.schema.js";
 import { parse } from "../../lib/validate.js";
 
+
+
 export const holidayRouter = Router()
 holidayRouter.use(requireAuth)
 holidayRouter.get("/",async(_req,res)=>{

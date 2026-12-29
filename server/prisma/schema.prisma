@@ -18,6 +18,8 @@ model User {
   employeeNo   String   @unique
   email        String   @unique
   passwordHash String
+  // Raised on password change, which makes older tokens invalid
+  tokenVersion Int      @default(0)
   name         String
   department   String
   position     String

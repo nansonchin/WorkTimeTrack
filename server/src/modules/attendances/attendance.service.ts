@@ -20,7 +20,7 @@ export async function getToday(userId: string) {
 
   const holidays = await getHolidayDates(record.workDate, record.workDate);
   return (
-    record && { ...record, ...summarize(record, holidays.has(record.workDate)) }
+    { ...record, ...summarize(record, holidays.has(record.workDate)) }
   );
 }
 
