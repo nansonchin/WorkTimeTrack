@@ -10,6 +10,7 @@ import { CorrectionForm } from "../../components/CorrectionForm/CorrectionForm";
 import { Button } from "../../components/Button/Button";
 import styles from "./HistoryPage.module.scss";
 import { Field } from "../../components/FormField/Field";
+import { Link } from "react-router";
 
 type Range = "week" | "month" | "custom";
 
@@ -64,6 +65,7 @@ export function HistoryPage() {
   
   return (
     <>
+      <Link to ="/report">View monthly report</Link>
       <div className={styles.filters}>
         {(Object.keys(labels) as Range[]).map((key) => (
           <button key={key} aria-pressed={range === key} onClick={() => setRange(key)}>{labels[key]}</button>
@@ -75,6 +77,20 @@ export function HistoryPage() {
           <Field label="To" type="date" value={custom.to} onChange={(e) => setCustom({ ...custom, to: e.target.value })} />
         </>
       )}
+
+      {
+        Boolean(history.data?.records?.length) && (
+          <div className={styles.export}>
+            {
+              ["csv","pdf"].map((format)=>(
+                <a key={format} href={`/api/attendance/export?format=${format}&from=${from}&to=${to}`} download>
+                  Export {format.toUpperCase()}
+                </a>
+              ))
+            }
+          </div>
+        )
+      }
 
       {history.isLoading && <p>Loading...</p>}
       {history.error && <p role="alert">{history.error.message}</p>}

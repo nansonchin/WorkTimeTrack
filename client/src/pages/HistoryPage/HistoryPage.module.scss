@@ -41,3 +41,17 @@
   [data-status="APPROVED"] { color: #6ee7a8; }
   [data-status="REJECTED"] { color: var(--danger); }
 }
+
+.export{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap:0.5rem;
+
+  a{
+    display: grid;
+    place-items: center;
+    min-height: 44px;
+    border: 1px solid var(--line);
+    text-decoration: none;
+  }
+}
