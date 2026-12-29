@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api } from "../api/client";
+import { getPosition } from "../lib/location";
 
 export interface AttendanceRecord {
   clockInAt: string;
@@ -18,6 +19,7 @@ export function useToday() {
     queryFn: async () => {
       const data = await api<{
         record: AttendanceRecord | null;
+        locationRequired: boolean; 
         serverTime: string;
       }>("/attendance/today");
       return { ...data, offsetMs: Date.parse(data.serverTime) - Date.now() };
@@ -43,11 +45,13 @@ export function useDayInfo() {
   });
 }
 
-export function useClock() {
+export function useClock(locationRequired:boolean) {
   const client = useQueryClient();
   return useMutation({
-    mutationFn: (action: "clock-in" | "clock-out") =>
-      api(`/attendance/${action}`, undefined, "POST"),
+    mutationFn: async(action: "clock-in" | "clock-out") =>{
+      const position = action === "clock-in" && locationRequired? await getPosition():undefined
+      return api(`/attendance/${action}`, position, "POST")
+    },
     onSettled: () => client.invalidateQueries({ queryKey: ["today"] }),
   });
 }

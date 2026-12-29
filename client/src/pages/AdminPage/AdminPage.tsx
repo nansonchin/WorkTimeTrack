@@ -4,7 +4,9 @@ import styles from "./AdminPage.module.scss";
 import { formatTime } from "../../lib/time";
 import { ReviewCard } from "../../components/ReviewCard/ReviewCard";
 import { HolidayManager } from "../../components/HolidayManager/HolidayManager";
-const tabs = ["Leave", "Corrections", "Holidays"] as const;
+import { OfficeSettings } from "../../components/OfficeSetting/OfficeSetting";
+
+const tabs = ["Leave", "Corrections", "Holidays", "Office"] as const;
 
 export function AdminPage() {
   const [tab, setTab] = useState<(typeof tabs)[number]>("Leave");
@@ -24,7 +26,13 @@ export function AdminPage() {
       </div>
       {tab === "Holidays" ? (
         <HolidayManager />
-      ) : (
+      ) : 
+        tab ==="Office"?(
+          <>
+            <OfficeSettings/>
+          </>
+        )
+      :(
         <>
           {active.isPending && <p>Loading ...</p>}
           {active.error && (

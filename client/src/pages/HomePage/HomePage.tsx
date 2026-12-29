@@ -10,7 +10,7 @@ import styles from "./HomePage.module.scss";
 export function HomePage({ user }: { user: User }) {
   const today = useToday();
   const dayInfo = useDayInfo();
-  const clock = useClock();
+  const clock = useClock(today.data?.locationRequired ?? false);
   const now = useNow(today.data?.offsetMs ?? 0);
 
   const [confirming, setConfirming] = useState(false);
