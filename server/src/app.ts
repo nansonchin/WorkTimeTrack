@@ -9,6 +9,7 @@ import { attendanceRouter } from "./modules/attendances/attendance.routes.js";
 import { adminCorrectionRouter, correctionRouter } from "./modules/correction/correction.routes.js";
 import { adminHolidayRouter, holidayRouter } from "./modules/holiday/holiday.routes.js";
 import { adminLeaveRouter, leaveRouter } from "./modules/leaves/leave.routes.js";
+import { reportRouter } from "./modules/report/report.routes.js";
 
 export const app = express()
 
@@ -24,6 +25,7 @@ app.use("/api/admin/corrections", adminCorrectionRouter);
 app.use("/api/leaves", leaveRouter);
 app.use("/api/admin/leaves", adminLeaveRouter);
 app.use("/api/holidays", holidayRouter);
+app.use("/api/reports", reportRouter);
 app.use("/api/admin/holidays", adminHolidayRouter);
 
 app.use(notFound)
