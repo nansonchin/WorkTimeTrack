@@ -19,3 +19,9 @@ export const listSchema = z.object({
 
 export type CreateCorrectionInput = z.infer<typeof createCorrectionSchema>;
 export type RequestStatusFilter = z.infer<typeof listSchema>["status"];
+
+export const offlineSchema = z.object({
+    workDate:z.iso.date(),clockIn:time.optional(),clockOut:time.optional()
+}).refine((v)=>v.clockIn || v.clockOut)
+
+export type OfflineInput = z.infer<typeof offlineSchema>;

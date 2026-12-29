@@ -4,6 +4,7 @@ import { Request, RequestHandler } from "express";
 import {
   createCorrectionSchema,
   listSchema,
+  offlineSchema,
   reviewSchema,
 } from "./correction.schema.js";
 import * as correctionService from "./correction.service.js";
@@ -49,3 +50,10 @@ const reviewAs =
 
 export const approve = reviewAs("APPROVED");
 export const reject = reviewAs("REJECTED");
+
+export const offline: RequestHandler = async (req, res) => {
+  const input = parse(offlineSchema, req.body, "Invalid offline record");
+
+  await correctionService.saveOffline(res.locals.userId, input);
+  res.status(204).end();
+};

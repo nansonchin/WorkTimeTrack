@@ -1,5 +1,6 @@
 import { NavLink, Outlet } from "react-router";
 import styles from "./Applayout.module.scss";
+import { SyncBanner } from "../../components/SyncBanner/SyncBanner";
 
 const links = [
   { to: "/", label: "Home" },
@@ -9,10 +10,11 @@ const links = [
   { to: "/profile", label: "Profile" },
 ];
 
-export function AppLayout() {
+export function AppLayout({ userId }: { userId: string }) {
   return (
     <>
       <main className={styles.content}>
+        <SyncBanner userId={userId}/>
         <Outlet />
       </main>
       <nav className={styles.nav}>

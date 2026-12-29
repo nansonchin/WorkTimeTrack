@@ -1,12 +1,14 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api, ApiError } from "../api/client";
+import { forgetUser, rememberUser } from "../lib/offline";
 
 export interface User {
+  id: string;
   name: string;
   employeeNo: string;
-  email:string;
-  department:string;
-  position:string;
+  email: string;
+  department: string;
+  position: string;
   role: "EMPLOYEE" | "ADMIN";
 }
 
@@ -21,7 +23,9 @@ export function useCurrentUser() {
     queryKey: ["me"],
     queryFn: async () => {
       try {
-        return (await api<{ user: User }>("/auth/me")).user;
+        const user = (await api<{ user: User }>("/auth/me")).user;
+        rememberUser(user);
+        return user;
       } catch (error) {
         if (error instanceof ApiError && error.status === 401) return null;
       }
@@ -35,7 +39,10 @@ export function useLogin() {
   return useMutation({
     mutationFn: (values: LoginValues) =>
       api<{ user: User }>("/auth/login", values, "POST"),
-    onSuccess: ({ user }) => client.setQueryData(["me"], user),
+    onSuccess: ({ user }) => {
+      rememberUser(user);
+      client.setQueryData(["me"], user);
+    },
   });
 }
 
@@ -44,6 +51,7 @@ export function useLogout() {
   return useMutation({
     mutationFn: () => api("/auth/logout", undefined, "POST"),
     onSuccess: () => {
+      forgetUser();
       client.setQueryData(["me"], null);
       client.removeQueries({
         predicate: (query) => query.queryKey[0] !== "me",
@@ -52,9 +60,9 @@ export function useLogout() {
   });
 }
 
-export function useChangePassword(){
+export function useChangePassword() {
   return useMutation({
-    mutationFn:(values:{currentPassword:string;newPassword:string})=>
-      api("/auth/change-password",values,"POST")
-  })
+    mutationFn: (values: { currentPassword: string; newPassword: string }) =>
+      api("/auth/change-password", values, "POST"),
+  });
 }

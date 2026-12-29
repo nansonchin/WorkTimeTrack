@@ -8,11 +8,23 @@ import { HistoryPage } from "./pages/HistoryPage/HistoryPage";
 import { LeavePage } from "./pages/LeavePage/LeavePage";
 import { CalendarPage } from "./pages/CalendarPage/CalendarPage";
 import { AdminPage } from "./pages/AdminPage/AdminPage";
-import { Suspense } from "react";
-import { ReportPage } from "./pages/ReportPage/ReportPage";
+import { lazy, Suspense } from "react";
+import { useOnline } from "./hooks/useOnline";
+import { rememberedUser } from "./lib/offline";
+import { OfflinePage } from "./pages/OfflinePage/OfflinePage";
+
+const ReportPage = lazy(() => import("./pages/ReportPage/ReportPage").then((m) => ({ default: m.ReportPage })));
 
 export function App() {
-  const { data: user, isPending, error } = useCurrentUser();
+  const { data: user, isPending, error, refetch } = useCurrentUser();
+
+  const online = useOnline()
+
+  const cached = rememberedUser()
+
+  if(cached && (!online ||error)){
+    return <OfflinePage user={cached} onRetry={() => void refetch()} />;
+  }
 
   if (isPending) {
     return <p className="screen">Loading ...</p>;
@@ -35,7 +47,7 @@ export function App() {
   }
   return (
     <Routes>
-      <Route element={<AppLayout />}>
+      <Route element={<AppLayout userId={user.id}/>}>
         <Route index element={<HomePage user={user} />} />
         <Route path="history" element={<HistoryPage />} />
         <Route path="report" element={<Suspense fallback={<p>Loading ...</p>}><ReportPage/></Suspense>}/>

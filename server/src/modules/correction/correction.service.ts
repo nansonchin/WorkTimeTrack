@@ -4,6 +4,7 @@ import { prisma } from "../../lib/prisma.js";
 import { fromCompanyTime, toWorkDate } from "../../lib/workDate.js";
 import {
   CreateCorrectionInput,
+  OfflineInput,
   RequestStatusFilter,
 } from "./correction.schema.js";
 
@@ -119,5 +120,43 @@ export async function review(
       where: { id },
       omit: { pendingKey: true },
     });
+  });
+}
+
+const OFFLINE_REASON = "Recorded offline (device time)";
+
+export async function saveOffline(
+  userId: string,
+  { workDate, clockIn, clockOut }: OfflineInput,
+) {
+  const now = new Date();
+  const inAt = clockIn ? fromCompanyTime(workDate, clockIn) : null;
+  const outAt = clockOut ? fromCompanyTime(workDate, clockOut) : null;
+
+  if ((inAt && inAt > now) || (outAt && outAt > now)) {
+    throw new AppError(400, "You cannot record a time in the future");
+  }
+
+  const pendingKey = `${userId}:${workDate}`;
+  const pending = await prisma.correction.findUnique({ where: { pendingKey } });
+  if (pending && pending.reason !== OFFLINE_REASON) {
+    throw new AppError(409, "A request for this date is already pending");
+  }
+  
+  const record = await prisma.attendance.findUnique({
+    where: { userId_workDate: { userId, workDate } },
+  });
+  const clockInAt = inAt ?? pending?.clockInAt ?? record?.clockInAt;
+  if (!clockInAt) throw new AppError(409, "There is no clock in for this date");
+  const clockOutAt = outAt ?? pending?.clockOutAt ?? null;
+  if (clockOutAt && clockOutAt <= clockInAt) {
+    throw new AppError(400, "Clock in must be earlier than clock out");
+  }
+
+  const data = { clockInAt, clockOutAt };
+  await prisma.correction.upsert({
+    where: { pendingKey },
+    create: { ...data, userId, workDate, pendingKey, reason: OFFLINE_REASON },
+    update: data,
   });
 }
