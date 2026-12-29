@@ -55,7 +55,8 @@ export const ModelName = {
   Attendance: 'Attendance',
   Correction: 'Correction',
   LeaveRequest: 'LeaveRequest',
-  Holiday: 'Holiday'
+  Holiday: 'Holiday',
+  Office: 'Office'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -96,7 +97,9 @@ export const AttendanceScalarFieldEnum = {
   userId: 'userId',
   workDate: 'workDate',
   clockInAt: 'clockInAt',
-  clockOutAt: 'clockOutAt'
+  clockOutAt: 'clockOutAt',
+  clockInLat: 'clockInLat',
+  clockInLng: 'clockInLng'
 } as const
 
 export type AttendanceScalarFieldEnum = (typeof AttendanceScalarFieldEnum)[keyof typeof AttendanceScalarFieldEnum]
@@ -146,6 +149,16 @@ export const HolidayScalarFieldEnum = {
 } as const
 
 export type HolidayScalarFieldEnum = (typeof HolidayScalarFieldEnum)[keyof typeof HolidayScalarFieldEnum]
+
+
+export const OfficeScalarFieldEnum = {
+  id: 'id',
+  latitude: 'latitude',
+  longitude: 'longitude',
+  radius: 'radius'
+} as const
+
+export type OfficeScalarFieldEnum = (typeof OfficeScalarFieldEnum)[keyof typeof OfficeScalarFieldEnum]
 
 
 export const SortOrder = {

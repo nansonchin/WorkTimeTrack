@@ -45,6 +45,10 @@ model Attendance {
   clockInAt  DateTime
   clockOutAt DateTime?
 
+  // Where the employee clocked in, when an office area is set
+  clockInLat Float?
+  clockInLng Float?
+
   // One record per employee per day
   @@unique([userId, workDate])
 }
@@ -116,4 +120,11 @@ model LeaveRequest {
 model Holiday {
   date String @id
   name String
+}
+
+model Office {
+  id        String @id
+  latitude  Float
+  longitude Float
+  radius    Int    @default(100)
 }

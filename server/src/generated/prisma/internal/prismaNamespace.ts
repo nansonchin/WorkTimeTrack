@@ -401,7 +401,8 @@ export const ModelName = {
   Attendance: 'Attendance',
   Correction: 'Correction',
   LeaveRequest: 'LeaveRequest',
-  Holiday: 'Holiday'
+  Holiday: 'Holiday',
+  Office: 'Office'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -417,7 +418,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "attendance" | "correction" | "leaveRequest" | "holiday"
+    modelProps: "user" | "attendance" | "correction" | "leaveRequest" | "holiday" | "office"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -791,6 +792,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    Office: {
+      payload: Prisma.$OfficePayload<ExtArgs>
+      fields: Prisma.OfficeFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.OfficeFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfficePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.OfficeFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfficePayload>
+        }
+        findFirst: {
+          args: Prisma.OfficeFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfficePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.OfficeFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfficePayload>
+        }
+        findMany: {
+          args: Prisma.OfficeFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfficePayload>[]
+        }
+        create: {
+          args: Prisma.OfficeCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfficePayload>
+        }
+        createMany: {
+          args: Prisma.OfficeCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.OfficeCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfficePayload>[]
+        }
+        delete: {
+          args: Prisma.OfficeDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfficePayload>
+        }
+        update: {
+          args: Prisma.OfficeUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfficePayload>
+        }
+        deleteMany: {
+          args: Prisma.OfficeDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.OfficeUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.OfficeUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfficePayload>[]
+        }
+        upsert: {
+          args: Prisma.OfficeUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfficePayload>
+        }
+        aggregate: {
+          args: Prisma.OfficeAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateOffice>
+        }
+        groupBy: {
+          args: Prisma.OfficeGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.OfficeGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.OfficeCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.OfficeCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -852,7 +927,9 @@ export const AttendanceScalarFieldEnum = {
   userId: 'userId',
   workDate: 'workDate',
   clockInAt: 'clockInAt',
-  clockOutAt: 'clockOutAt'
+  clockOutAt: 'clockOutAt',
+  clockInLat: 'clockInLat',
+  clockInLng: 'clockInLng'
 } as const
 
 export type AttendanceScalarFieldEnum = (typeof AttendanceScalarFieldEnum)[keyof typeof AttendanceScalarFieldEnum]
@@ -902,6 +979,16 @@ export const HolidayScalarFieldEnum = {
 } as const
 
 export type HolidayScalarFieldEnum = (typeof HolidayScalarFieldEnum)[keyof typeof HolidayScalarFieldEnum]
+
+
+export const OfficeScalarFieldEnum = {
+  id: 'id',
+  latitude: 'latitude',
+  longitude: 'longitude',
+  radius: 'radius'
+} as const
+
+export type OfficeScalarFieldEnum = (typeof OfficeScalarFieldEnum)[keyof typeof OfficeScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -991,6 +1078,20 @@ export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaM
 
 
 /**
+ * Reference to a field of type 'Float'
+ */
+export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
+    
+
+
+/**
+ * Reference to a field of type 'Float[]'
+ */
+export type ListFloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float[]'>
+    
+
+
+/**
  * Reference to a field of type 'RequestStatus'
  */
 export type EnumRequestStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'RequestStatus'>
@@ -1029,20 +1130,6 @@ export type EnumLeaveStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$Pris
  * Reference to a field of type 'LeaveStatus[]'
  */
 export type ListEnumLeaveStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LeaveStatus[]'>
-    
-
-
-/**
- * Reference to a field of type 'Float'
- */
-export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
-    
-
-
-/**
- * Reference to a field of type 'Float[]'
- */
-export type ListFloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float[]'>
     
 
 /**
@@ -1201,6 +1288,7 @@ export type GlobalOmitConfig = {
   correction?: Prisma.CorrectionOmit
   leaveRequest?: Prisma.LeaveRequestOmit
   holiday?: Prisma.HolidayOmit
+  office?: Prisma.OfficeOmit
 }
 
 /* Types for Logging */

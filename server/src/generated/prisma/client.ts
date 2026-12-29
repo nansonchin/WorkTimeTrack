@@ -66,3 +66,8 @@ export type LeaveRequest = Prisma.LeaveRequestModel
  * 
  */
 export type Holiday = Prisma.HolidayModel
+/**
+ * Model Office
+ * 
+ */
+export type Office = Prisma.OfficeModel

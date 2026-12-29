@@ -3,8 +3,10 @@ import { AppError } from "../../lib/app-error.js";
 import { prisma } from "../../lib/prisma.js";
 import { toWorkDate } from "../../lib/workDate.js";
 import { getHolidayDates } from "../holiday/holiday.service.js";
+import { assertInOffice, getOffice } from "../office/office.service.js";
 import { HistoryQuery } from "./attendace.schema.js";
 import { summarize } from "./attendance.calc.js";
+import type { Position } from "../office/office.schema.js";
 
 function findByDate(userId: string, workDate: string) {
   return prisma.attendance.findUnique({
@@ -19,9 +21,7 @@ export async function getToday(userId: string) {
   }
 
   const holidays = await getHolidayDates(record.workDate, record.workDate);
-  return (
-    { ...record, ...summarize(record, holidays.has(record.workDate)) }
-  );
+  return { ...record, ...summarize(record, holidays.has(record.workDate)) };
 }
 
 export async function getHistory(userId: string, query: HistoryQuery) {
@@ -58,7 +58,10 @@ export async function getHistory(userId: string, query: HistoryQuery) {
   return { from, to, records, totals };
 }
 
-export async function clockIn(userId: string) {
+export async function clockIn(userId: string, position?: Position) {
+  await assertInOffice(position);
+
+  const office = await getOffice()
   const now = new Date();
 
   try {
@@ -67,6 +70,11 @@ export async function clockIn(userId: string) {
         userId,
         workDate: toWorkDate(now),
         clockInAt: now,
+        ...(office &&
+          position && {
+            clockInLat: position.latitude,
+            clockInLng: position.longitude,
+          }),
       },
     });
   } catch (error) {
