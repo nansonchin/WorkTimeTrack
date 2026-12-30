@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api, ApiError } from "../api/client";
 import { forgetUser, rememberUser } from "../lib/offline";
+import { disablePush, pushSupported } from "../lib/push";
 
 export interface User {
   id: string;
@@ -49,7 +50,10 @@ export function useLogin() {
 export function useLogout() {
   const client = useQueryClient();
   return useMutation({
-    mutationFn: () => api("/auth/logout", undefined, "POST"),
+    mutationFn: async() => {
+      if(pushSupported()) await disablePush().catch(()=>{})
+      return api("/auth/logout", undefined, "POST")
+    },
     onSuccess: () => {
       forgetUser();
       client.setQueryData(["me"], null);

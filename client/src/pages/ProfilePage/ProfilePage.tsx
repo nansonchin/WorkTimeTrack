@@ -4,6 +4,7 @@ import { PasswordForm } from "../../components/PasswordForm/PasswordForm";
 import { SystemWindow } from "../../components/SystemWindow/SystemWindow";
 import { useLogout, type User } from "../../hooks/useAuth";
 import styles from "./ProfilePage.module.scss";
+import { ReminderToggle } from "../../components/ReminderToggle/ReminderToggle";
 
 export function ProfilePage({ user }: { user: User }) {
   const logout = useLogout();
@@ -36,6 +37,8 @@ export function ProfilePage({ user }: { user: User }) {
   
       {user.role === "ADMIN" && <Link to="/admin">Open admin approvals</Link>}
 
+      <ReminderToggle/>
+      
       <SystemWindow title="Change password">
         <PasswordForm />
       </SystemWindow>

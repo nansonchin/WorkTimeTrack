@@ -10,6 +10,8 @@ import { adminCorrectionRouter, correctionRouter } from "./modules/correction/co
 import { adminHolidayRouter, holidayRouter } from "./modules/holiday/holiday.routes.js";
 import { adminLeaveRouter, leaveRouter } from "./modules/leaves/leave.routes.js";
 import { reportRouter } from "./modules/report/report.routes.js";
+import { adminOfficeRouter } from "./modules/office/office.routes.js";
+import { cronRouter } from "./modules/push/push.routes.js";
 
 export const app = express()
 
@@ -25,6 +27,9 @@ app.use("/api/admin/corrections", adminCorrectionRouter);
 app.use("/api/leaves", leaveRouter);
 app.use("/api/admin/leaves", adminLeaveRouter);
 app.use("/api/holidays", holidayRouter);
+app.use("/api/push", authRouter);
+app.use("/api/cron", cronRouter);
+app.use("/api/admin/office", adminOfficeRouter);
 app.use("/api/reports", reportRouter);
 app.use("/api/admin/holidays", adminHolidayRouter);
 
