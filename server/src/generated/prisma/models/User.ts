@@ -265,6 +265,8 @@ export type UserWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
   attendances?: Prisma.AttendanceListRelationFilter
+  pushSubscriptions?: Prisma.PushSubscriptionListRelationFilter
+  reminderLogs?: Prisma.ReminderLogListRelationFilter
   corrections?: Prisma.CorrectionListRelationFilter
   reviews?: Prisma.CorrectionListRelationFilter
   leaves?: Prisma.LeaveRequestListRelationFilter
@@ -284,6 +286,8 @@ export type UserOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   attendances?: Prisma.AttendanceOrderByRelationAggregateInput
+  pushSubscriptions?: Prisma.PushSubscriptionOrderByRelationAggregateInput
+  reminderLogs?: Prisma.ReminderLogOrderByRelationAggregateInput
   corrections?: Prisma.CorrectionOrderByRelationAggregateInput
   reviews?: Prisma.CorrectionOrderByRelationAggregateInput
   leaves?: Prisma.LeaveRequestOrderByRelationAggregateInput
@@ -306,6 +310,8 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
   attendances?: Prisma.AttendanceListRelationFilter
+  pushSubscriptions?: Prisma.PushSubscriptionListRelationFilter
+  reminderLogs?: Prisma.ReminderLogListRelationFilter
   corrections?: Prisma.CorrectionListRelationFilter
   reviews?: Prisma.CorrectionListRelationFilter
   leaves?: Prisma.LeaveRequestListRelationFilter
@@ -361,6 +367,8 @@ export type UserCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   attendances?: Prisma.AttendanceCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
+  reminderLogs?: Prisma.ReminderLogCreateNestedManyWithoutUserInput
   corrections?: Prisma.CorrectionCreateNestedManyWithoutUserInput
   reviews?: Prisma.CorrectionCreateNestedManyWithoutReviewerInput
   leaves?: Prisma.LeaveRequestCreateNestedManyWithoutUserInput
@@ -380,6 +388,8 @@ export type UserUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
+  reminderLogs?: Prisma.ReminderLogUncheckedCreateNestedManyWithoutUserInput
   corrections?: Prisma.CorrectionUncheckedCreateNestedManyWithoutUserInput
   reviews?: Prisma.CorrectionUncheckedCreateNestedManyWithoutReviewerInput
   leaves?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutUserInput
@@ -399,6 +409,8 @@ export type UserUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   attendances?: Prisma.AttendanceUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
+  reminderLogs?: Prisma.ReminderLogUpdateManyWithoutUserNestedInput
   corrections?: Prisma.CorrectionUpdateManyWithoutUserNestedInput
   reviews?: Prisma.CorrectionUpdateManyWithoutReviewerNestedInput
   leaves?: Prisma.LeaveRequestUpdateManyWithoutUserNestedInput
@@ -418,6 +430,8 @@ export type UserUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
+  reminderLogs?: Prisma.ReminderLogUncheckedUpdateManyWithoutUserNestedInput
   corrections?: Prisma.CorrectionUncheckedUpdateManyWithoutUserNestedInput
   reviews?: Prisma.CorrectionUncheckedUpdateManyWithoutReviewerNestedInput
   leaves?: Prisma.LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
@@ -620,6 +634,34 @@ export type UserUpdateOneWithoutLeaveReviewsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutLeaveReviewsInput, Prisma.UserUpdateWithoutLeaveReviewsInput>, Prisma.UserUncheckedUpdateWithoutLeaveReviewsInput>
 }
 
+export type UserCreateNestedOneWithoutPushSubscriptionsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutPushSubscriptionsInput, Prisma.UserUncheckedCreateWithoutPushSubscriptionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPushSubscriptionsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutPushSubscriptionsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutPushSubscriptionsInput, Prisma.UserUncheckedCreateWithoutPushSubscriptionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPushSubscriptionsInput
+  upsert?: Prisma.UserUpsertWithoutPushSubscriptionsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutPushSubscriptionsInput, Prisma.UserUpdateWithoutPushSubscriptionsInput>, Prisma.UserUncheckedUpdateWithoutPushSubscriptionsInput>
+}
+
+export type UserCreateNestedOneWithoutReminderLogsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutReminderLogsInput, Prisma.UserUncheckedCreateWithoutReminderLogsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutReminderLogsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutReminderLogsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutReminderLogsInput, Prisma.UserUncheckedCreateWithoutReminderLogsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutReminderLogsInput
+  upsert?: Prisma.UserUpsertWithoutReminderLogsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutReminderLogsInput, Prisma.UserUpdateWithoutReminderLogsInput>, Prisma.UserUncheckedUpdateWithoutReminderLogsInput>
+}
+
 export type UserCreateWithoutAttendancesInput = {
   id?: string
   employeeNo: string
@@ -632,6 +674,8 @@ export type UserCreateWithoutAttendancesInput = {
   role?: $Enums.Role
   createdAt?: Date | string
   updatedAt?: Date | string
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
+  reminderLogs?: Prisma.ReminderLogCreateNestedManyWithoutUserInput
   corrections?: Prisma.CorrectionCreateNestedManyWithoutUserInput
   reviews?: Prisma.CorrectionCreateNestedManyWithoutReviewerInput
   leaves?: Prisma.LeaveRequestCreateNestedManyWithoutUserInput
@@ -650,6 +694,8 @@ export type UserUncheckedCreateWithoutAttendancesInput = {
   role?: $Enums.Role
   createdAt?: Date | string
   updatedAt?: Date | string
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
+  reminderLogs?: Prisma.ReminderLogUncheckedCreateNestedManyWithoutUserInput
   corrections?: Prisma.CorrectionUncheckedCreateNestedManyWithoutUserInput
   reviews?: Prisma.CorrectionUncheckedCreateNestedManyWithoutReviewerInput
   leaves?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutUserInput
@@ -684,6 +730,8 @@ export type UserUpdateWithoutAttendancesInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
+  reminderLogs?: Prisma.ReminderLogUpdateManyWithoutUserNestedInput
   corrections?: Prisma.CorrectionUpdateManyWithoutUserNestedInput
   reviews?: Prisma.CorrectionUpdateManyWithoutReviewerNestedInput
   leaves?: Prisma.LeaveRequestUpdateManyWithoutUserNestedInput
@@ -702,6 +750,8 @@ export type UserUncheckedUpdateWithoutAttendancesInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
+  reminderLogs?: Prisma.ReminderLogUncheckedUpdateManyWithoutUserNestedInput
   corrections?: Prisma.CorrectionUncheckedUpdateManyWithoutUserNestedInput
   reviews?: Prisma.CorrectionUncheckedUpdateManyWithoutReviewerNestedInput
   leaves?: Prisma.LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
@@ -721,6 +771,8 @@ export type UserCreateWithoutCorrectionsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   attendances?: Prisma.AttendanceCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
+  reminderLogs?: Prisma.ReminderLogCreateNestedManyWithoutUserInput
   reviews?: Prisma.CorrectionCreateNestedManyWithoutReviewerInput
   leaves?: Prisma.LeaveRequestCreateNestedManyWithoutUserInput
   leaveReviews?: Prisma.LeaveRequestCreateNestedManyWithoutReviewerInput
@@ -739,6 +791,8 @@ export type UserUncheckedCreateWithoutCorrectionsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
+  reminderLogs?: Prisma.ReminderLogUncheckedCreateNestedManyWithoutUserInput
   reviews?: Prisma.CorrectionUncheckedCreateNestedManyWithoutReviewerInput
   leaves?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutUserInput
   leaveReviews?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutReviewerInput
@@ -762,6 +816,8 @@ export type UserCreateWithoutReviewsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   attendances?: Prisma.AttendanceCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
+  reminderLogs?: Prisma.ReminderLogCreateNestedManyWithoutUserInput
   corrections?: Prisma.CorrectionCreateNestedManyWithoutUserInput
   leaves?: Prisma.LeaveRequestCreateNestedManyWithoutUserInput
   leaveReviews?: Prisma.LeaveRequestCreateNestedManyWithoutReviewerInput
@@ -780,6 +836,8 @@ export type UserUncheckedCreateWithoutReviewsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
+  reminderLogs?: Prisma.ReminderLogUncheckedCreateNestedManyWithoutUserInput
   corrections?: Prisma.CorrectionUncheckedCreateNestedManyWithoutUserInput
   leaves?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutUserInput
   leaveReviews?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutReviewerInput
@@ -814,6 +872,8 @@ export type UserUpdateWithoutCorrectionsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   attendances?: Prisma.AttendanceUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
+  reminderLogs?: Prisma.ReminderLogUpdateManyWithoutUserNestedInput
   reviews?: Prisma.CorrectionUpdateManyWithoutReviewerNestedInput
   leaves?: Prisma.LeaveRequestUpdateManyWithoutUserNestedInput
   leaveReviews?: Prisma.LeaveRequestUpdateManyWithoutReviewerNestedInput
@@ -832,6 +892,8 @@ export type UserUncheckedUpdateWithoutCorrectionsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
+  reminderLogs?: Prisma.ReminderLogUncheckedUpdateManyWithoutUserNestedInput
   reviews?: Prisma.CorrectionUncheckedUpdateManyWithoutReviewerNestedInput
   leaves?: Prisma.LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
   leaveReviews?: Prisma.LeaveRequestUncheckedUpdateManyWithoutReviewerNestedInput
@@ -861,6 +923,8 @@ export type UserUpdateWithoutReviewsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   attendances?: Prisma.AttendanceUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
+  reminderLogs?: Prisma.ReminderLogUpdateManyWithoutUserNestedInput
   corrections?: Prisma.CorrectionUpdateManyWithoutUserNestedInput
   leaves?: Prisma.LeaveRequestUpdateManyWithoutUserNestedInput
   leaveReviews?: Prisma.LeaveRequestUpdateManyWithoutReviewerNestedInput
@@ -879,6 +943,8 @@ export type UserUncheckedUpdateWithoutReviewsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
+  reminderLogs?: Prisma.ReminderLogUncheckedUpdateManyWithoutUserNestedInput
   corrections?: Prisma.CorrectionUncheckedUpdateManyWithoutUserNestedInput
   leaves?: Prisma.LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
   leaveReviews?: Prisma.LeaveRequestUncheckedUpdateManyWithoutReviewerNestedInput
@@ -897,6 +963,8 @@ export type UserCreateWithoutLeavesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   attendances?: Prisma.AttendanceCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
+  reminderLogs?: Prisma.ReminderLogCreateNestedManyWithoutUserInput
   corrections?: Prisma.CorrectionCreateNestedManyWithoutUserInput
   reviews?: Prisma.CorrectionCreateNestedManyWithoutReviewerInput
   leaveReviews?: Prisma.LeaveRequestCreateNestedManyWithoutReviewerInput
@@ -915,6 +983,8 @@ export type UserUncheckedCreateWithoutLeavesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
+  reminderLogs?: Prisma.ReminderLogUncheckedCreateNestedManyWithoutUserInput
   corrections?: Prisma.CorrectionUncheckedCreateNestedManyWithoutUserInput
   reviews?: Prisma.CorrectionUncheckedCreateNestedManyWithoutReviewerInput
   leaveReviews?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutReviewerInput
@@ -938,6 +1008,8 @@ export type UserCreateWithoutLeaveReviewsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   attendances?: Prisma.AttendanceCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
+  reminderLogs?: Prisma.ReminderLogCreateNestedManyWithoutUserInput
   corrections?: Prisma.CorrectionCreateNestedManyWithoutUserInput
   reviews?: Prisma.CorrectionCreateNestedManyWithoutReviewerInput
   leaves?: Prisma.LeaveRequestCreateNestedManyWithoutUserInput
@@ -956,6 +1028,8 @@ export type UserUncheckedCreateWithoutLeaveReviewsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
+  reminderLogs?: Prisma.ReminderLogUncheckedCreateNestedManyWithoutUserInput
   corrections?: Prisma.CorrectionUncheckedCreateNestedManyWithoutUserInput
   reviews?: Prisma.CorrectionUncheckedCreateNestedManyWithoutReviewerInput
   leaves?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutUserInput
@@ -990,6 +1064,8 @@ export type UserUpdateWithoutLeavesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   attendances?: Prisma.AttendanceUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
+  reminderLogs?: Prisma.ReminderLogUpdateManyWithoutUserNestedInput
   corrections?: Prisma.CorrectionUpdateManyWithoutUserNestedInput
   reviews?: Prisma.CorrectionUpdateManyWithoutReviewerNestedInput
   leaveReviews?: Prisma.LeaveRequestUpdateManyWithoutReviewerNestedInput
@@ -1008,6 +1084,8 @@ export type UserUncheckedUpdateWithoutLeavesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
+  reminderLogs?: Prisma.ReminderLogUncheckedUpdateManyWithoutUserNestedInput
   corrections?: Prisma.CorrectionUncheckedUpdateManyWithoutUserNestedInput
   reviews?: Prisma.CorrectionUncheckedUpdateManyWithoutReviewerNestedInput
   leaveReviews?: Prisma.LeaveRequestUncheckedUpdateManyWithoutReviewerNestedInput
@@ -1037,6 +1115,8 @@ export type UserUpdateWithoutLeaveReviewsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   attendances?: Prisma.AttendanceUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
+  reminderLogs?: Prisma.ReminderLogUpdateManyWithoutUserNestedInput
   corrections?: Prisma.CorrectionUpdateManyWithoutUserNestedInput
   reviews?: Prisma.CorrectionUpdateManyWithoutReviewerNestedInput
   leaves?: Prisma.LeaveRequestUpdateManyWithoutUserNestedInput
@@ -1055,9 +1135,203 @@ export type UserUncheckedUpdateWithoutLeaveReviewsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
+  reminderLogs?: Prisma.ReminderLogUncheckedUpdateManyWithoutUserNestedInput
   corrections?: Prisma.CorrectionUncheckedUpdateManyWithoutUserNestedInput
   reviews?: Prisma.CorrectionUncheckedUpdateManyWithoutReviewerNestedInput
   leaves?: Prisma.LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutPushSubscriptionsInput = {
+  id?: string
+  employeeNo: string
+  email: string
+  passwordHash: string
+  tokenVersion?: number
+  name: string
+  department: string
+  position: string
+  role?: $Enums.Role
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  attendances?: Prisma.AttendanceCreateNestedManyWithoutUserInput
+  reminderLogs?: Prisma.ReminderLogCreateNestedManyWithoutUserInput
+  corrections?: Prisma.CorrectionCreateNestedManyWithoutUserInput
+  reviews?: Prisma.CorrectionCreateNestedManyWithoutReviewerInput
+  leaves?: Prisma.LeaveRequestCreateNestedManyWithoutUserInput
+  leaveReviews?: Prisma.LeaveRequestCreateNestedManyWithoutReviewerInput
+}
+
+export type UserUncheckedCreateWithoutPushSubscriptionsInput = {
+  id?: string
+  employeeNo: string
+  email: string
+  passwordHash: string
+  tokenVersion?: number
+  name: string
+  department: string
+  position: string
+  role?: $Enums.Role
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutUserInput
+  reminderLogs?: Prisma.ReminderLogUncheckedCreateNestedManyWithoutUserInput
+  corrections?: Prisma.CorrectionUncheckedCreateNestedManyWithoutUserInput
+  reviews?: Prisma.CorrectionUncheckedCreateNestedManyWithoutReviewerInput
+  leaves?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutUserInput
+  leaveReviews?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutReviewerInput
+}
+
+export type UserCreateOrConnectWithoutPushSubscriptionsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutPushSubscriptionsInput, Prisma.UserUncheckedCreateWithoutPushSubscriptionsInput>
+}
+
+export type UserUpsertWithoutPushSubscriptionsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutPushSubscriptionsInput, Prisma.UserUncheckedUpdateWithoutPushSubscriptionsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutPushSubscriptionsInput, Prisma.UserUncheckedCreateWithoutPushSubscriptionsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutPushSubscriptionsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutPushSubscriptionsInput, Prisma.UserUncheckedUpdateWithoutPushSubscriptionsInput>
+}
+
+export type UserUpdateWithoutPushSubscriptionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  employeeNo?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  department?: Prisma.StringFieldUpdateOperationsInput | string
+  position?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  attendances?: Prisma.AttendanceUpdateManyWithoutUserNestedInput
+  reminderLogs?: Prisma.ReminderLogUpdateManyWithoutUserNestedInput
+  corrections?: Prisma.CorrectionUpdateManyWithoutUserNestedInput
+  reviews?: Prisma.CorrectionUpdateManyWithoutReviewerNestedInput
+  leaves?: Prisma.LeaveRequestUpdateManyWithoutUserNestedInput
+  leaveReviews?: Prisma.LeaveRequestUpdateManyWithoutReviewerNestedInput
+}
+
+export type UserUncheckedUpdateWithoutPushSubscriptionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  employeeNo?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  department?: Prisma.StringFieldUpdateOperationsInput | string
+  position?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutUserNestedInput
+  reminderLogs?: Prisma.ReminderLogUncheckedUpdateManyWithoutUserNestedInput
+  corrections?: Prisma.CorrectionUncheckedUpdateManyWithoutUserNestedInput
+  reviews?: Prisma.CorrectionUncheckedUpdateManyWithoutReviewerNestedInput
+  leaves?: Prisma.LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
+  leaveReviews?: Prisma.LeaveRequestUncheckedUpdateManyWithoutReviewerNestedInput
+}
+
+export type UserCreateWithoutReminderLogsInput = {
+  id?: string
+  employeeNo: string
+  email: string
+  passwordHash: string
+  tokenVersion?: number
+  name: string
+  department: string
+  position: string
+  role?: $Enums.Role
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  attendances?: Prisma.AttendanceCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
+  corrections?: Prisma.CorrectionCreateNestedManyWithoutUserInput
+  reviews?: Prisma.CorrectionCreateNestedManyWithoutReviewerInput
+  leaves?: Prisma.LeaveRequestCreateNestedManyWithoutUserInput
+  leaveReviews?: Prisma.LeaveRequestCreateNestedManyWithoutReviewerInput
+}
+
+export type UserUncheckedCreateWithoutReminderLogsInput = {
+  id?: string
+  employeeNo: string
+  email: string
+  passwordHash: string
+  tokenVersion?: number
+  name: string
+  department: string
+  position: string
+  role?: $Enums.Role
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
+  corrections?: Prisma.CorrectionUncheckedCreateNestedManyWithoutUserInput
+  reviews?: Prisma.CorrectionUncheckedCreateNestedManyWithoutReviewerInput
+  leaves?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutUserInput
+  leaveReviews?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutReviewerInput
+}
+
+export type UserCreateOrConnectWithoutReminderLogsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutReminderLogsInput, Prisma.UserUncheckedCreateWithoutReminderLogsInput>
+}
+
+export type UserUpsertWithoutReminderLogsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutReminderLogsInput, Prisma.UserUncheckedUpdateWithoutReminderLogsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutReminderLogsInput, Prisma.UserUncheckedCreateWithoutReminderLogsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutReminderLogsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutReminderLogsInput, Prisma.UserUncheckedUpdateWithoutReminderLogsInput>
+}
+
+export type UserUpdateWithoutReminderLogsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  employeeNo?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  department?: Prisma.StringFieldUpdateOperationsInput | string
+  position?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  attendances?: Prisma.AttendanceUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
+  corrections?: Prisma.CorrectionUpdateManyWithoutUserNestedInput
+  reviews?: Prisma.CorrectionUpdateManyWithoutReviewerNestedInput
+  leaves?: Prisma.LeaveRequestUpdateManyWithoutUserNestedInput
+  leaveReviews?: Prisma.LeaveRequestUpdateManyWithoutReviewerNestedInput
+}
+
+export type UserUncheckedUpdateWithoutReminderLogsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  employeeNo?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  department?: Prisma.StringFieldUpdateOperationsInput | string
+  position?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
+  corrections?: Prisma.CorrectionUncheckedUpdateManyWithoutUserNestedInput
+  reviews?: Prisma.CorrectionUncheckedUpdateManyWithoutReviewerNestedInput
+  leaves?: Prisma.LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
+  leaveReviews?: Prisma.LeaveRequestUncheckedUpdateManyWithoutReviewerNestedInput
 }
 
 
@@ -1067,6 +1341,8 @@ export type UserUncheckedUpdateWithoutLeaveReviewsInput = {
 
 export type UserCountOutputType = {
   attendances: number
+  pushSubscriptions: number
+  reminderLogs: number
   corrections: number
   reviews: number
   leaves: number
@@ -1075,6 +1351,8 @@ export type UserCountOutputType = {
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   attendances?: boolean | UserCountOutputTypeCountAttendancesArgs
+  pushSubscriptions?: boolean | UserCountOutputTypeCountPushSubscriptionsArgs
+  reminderLogs?: boolean | UserCountOutputTypeCountReminderLogsArgs
   corrections?: boolean | UserCountOutputTypeCountCorrectionsArgs
   reviews?: boolean | UserCountOutputTypeCountReviewsArgs
   leaves?: boolean | UserCountOutputTypeCountLeavesArgs
@@ -1096,6 +1374,20 @@ export type UserCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensi
  */
 export type UserCountOutputTypeCountAttendancesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.AttendanceWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountPushSubscriptionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PushSubscriptionWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountReminderLogsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ReminderLogWhereInput
 }
 
 /**
@@ -1140,6 +1432,8 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   createdAt?: boolean
   updatedAt?: boolean
   attendances?: boolean | Prisma.User$attendancesArgs<ExtArgs>
+  pushSubscriptions?: boolean | Prisma.User$pushSubscriptionsArgs<ExtArgs>
+  reminderLogs?: boolean | Prisma.User$reminderLogsArgs<ExtArgs>
   corrections?: boolean | Prisma.User$correctionsArgs<ExtArgs>
   reviews?: boolean | Prisma.User$reviewsArgs<ExtArgs>
   leaves?: boolean | Prisma.User$leavesArgs<ExtArgs>
@@ -1192,6 +1486,8 @@ export type UserSelectScalar = {
 export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "employeeNo" | "email" | "passwordHash" | "tokenVersion" | "name" | "department" | "position" | "role" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   attendances?: boolean | Prisma.User$attendancesArgs<ExtArgs>
+  pushSubscriptions?: boolean | Prisma.User$pushSubscriptionsArgs<ExtArgs>
+  reminderLogs?: boolean | Prisma.User$reminderLogsArgs<ExtArgs>
   corrections?: boolean | Prisma.User$correctionsArgs<ExtArgs>
   reviews?: boolean | Prisma.User$reviewsArgs<ExtArgs>
   leaves?: boolean | Prisma.User$leavesArgs<ExtArgs>
@@ -1205,6 +1501,8 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   name: "User"
   objects: {
     attendances: Prisma.$AttendancePayload<ExtArgs>[]
+    pushSubscriptions: Prisma.$PushSubscriptionPayload<ExtArgs>[]
+    reminderLogs: Prisma.$ReminderLogPayload<ExtArgs>[]
     corrections: Prisma.$CorrectionPayload<ExtArgs>[]
     reviews: Prisma.$CorrectionPayload<ExtArgs>[]
     leaves: Prisma.$LeaveRequestPayload<ExtArgs>[]
@@ -1617,6 +1915,8 @@ readonly fields: UserFieldRefs;
 export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   attendances<T extends Prisma.User$attendancesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$attendancesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AttendancePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  pushSubscriptions<T extends Prisma.User$pushSubscriptionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$pushSubscriptionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PushSubscriptionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  reminderLogs<T extends Prisma.User$reminderLogsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$reminderLogsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReminderLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   corrections<T extends Prisma.User$correctionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$correctionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CorrectionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   reviews<T extends Prisma.User$reviewsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$reviewsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CorrectionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   leaves<T extends Prisma.User$leavesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$leavesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LeaveRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -2075,6 +2375,54 @@ export type User$attendancesArgs<ExtArgs extends runtime.Types.Extensions.Intern
   take?: number
   skip?: number
   distinct?: Prisma.AttendanceScalarFieldEnum | Prisma.AttendanceScalarFieldEnum[]
+}
+
+/**
+ * User.pushSubscriptions
+ */
+export type User$pushSubscriptionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PushSubscription
+   */
+  select?: Prisma.PushSubscriptionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PushSubscription
+   */
+  omit?: Prisma.PushSubscriptionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PushSubscriptionInclude<ExtArgs> | null
+  where?: Prisma.PushSubscriptionWhereInput
+  orderBy?: Prisma.PushSubscriptionOrderByWithRelationInput | Prisma.PushSubscriptionOrderByWithRelationInput[]
+  cursor?: Prisma.PushSubscriptionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PushSubscriptionScalarFieldEnum | Prisma.PushSubscriptionScalarFieldEnum[]
+}
+
+/**
+ * User.reminderLogs
+ */
+export type User$reminderLogsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ReminderLog
+   */
+  select?: Prisma.ReminderLogSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ReminderLog
+   */
+  omit?: Prisma.ReminderLogOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ReminderLogInclude<ExtArgs> | null
+  where?: Prisma.ReminderLogWhereInput
+  orderBy?: Prisma.ReminderLogOrderByWithRelationInput | Prisma.ReminderLogOrderByWithRelationInput[]
+  cursor?: Prisma.ReminderLogWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ReminderLogScalarFieldEnum | Prisma.ReminderLogScalarFieldEnum[]
 }
 
 /**

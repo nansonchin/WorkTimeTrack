@@ -71,3 +71,13 @@ export type Holiday = Prisma.HolidayModel
  * 
  */
 export type Office = Prisma.OfficeModel
+/**
+ * Model PushSubscription
+ * 
+ */
+export type PushSubscription = Prisma.PushSubscriptionModel
+/**
+ * Model ReminderLog
+ * 
+ */
+export type ReminderLog = Prisma.ReminderLogModel

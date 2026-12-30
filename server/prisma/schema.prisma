@@ -28,6 +28,8 @@ model User {
   updatedAt    DateTime @updatedAt
 
   attendances Attendance[]
+  pushSubscriptions PushSubscription[]
+  reminderLogs      ReminderLog[]
   corrections Correction[] @relation("requester")
   reviews     Correction[] @relation("reviewer")
 
@@ -127,4 +129,26 @@ model Office {
   latitude  Float
   longitude Float
   radius    Int    @default(100)
+}
+
+model PushSubscription {
+  endpoint String @id
+  userId   String
+  user     User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  p256dh   String
+  auth     String
+}
+
+enum ReminderType {
+  CLOCK_IN
+  CLOCK_OUT
+}
+
+model ReminderLog {
+  userId   String
+  user     User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  workDate String
+  type     ReminderType
+
+  @@id([userId, workDate, type])
 }

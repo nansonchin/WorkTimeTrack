@@ -42,3 +42,11 @@ export const LeaveStatus = {
 } as const
 
 export type LeaveStatus = (typeof LeaveStatus)[keyof typeof LeaveStatus]
+
+
+export const ReminderType = {
+  CLOCK_IN: 'CLOCK_IN',
+  CLOCK_OUT: 'CLOCK_OUT'
+} as const
+
+export type ReminderType = (typeof ReminderType)[keyof typeof ReminderType]

@@ -56,7 +56,9 @@ export const ModelName = {
   Correction: 'Correction',
   LeaveRequest: 'LeaveRequest',
   Holiday: 'Holiday',
-  Office: 'Office'
+  Office: 'Office',
+  PushSubscription: 'PushSubscription',
+  ReminderLog: 'ReminderLog'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -159,6 +161,25 @@ export const OfficeScalarFieldEnum = {
 } as const
 
 export type OfficeScalarFieldEnum = (typeof OfficeScalarFieldEnum)[keyof typeof OfficeScalarFieldEnum]
+
+
+export const PushSubscriptionScalarFieldEnum = {
+  endpoint: 'endpoint',
+  userId: 'userId',
+  p256dh: 'p256dh',
+  auth: 'auth'
+} as const
+
+export type PushSubscriptionScalarFieldEnum = (typeof PushSubscriptionScalarFieldEnum)[keyof typeof PushSubscriptionScalarFieldEnum]
+
+
+export const ReminderLogScalarFieldEnum = {
+  userId: 'userId',
+  workDate: 'workDate',
+  type: 'type'
+} as const
+
+export type ReminderLogScalarFieldEnum = (typeof ReminderLogScalarFieldEnum)[keyof typeof ReminderLogScalarFieldEnum]
 
 
 export const SortOrder = {
